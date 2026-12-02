@@ -165,6 +165,9 @@
   var cfg = window.GEOREESTR_SB;
   var sb = window.supabase.createClient(cfg.url, cfg.key, { auth: { storageKey: cfg.storageKey } });
   var uid = null;
+  var uemail = '';
+  var INBOX = 'https://geo-upgrade-inbox.dafna-acid.workers.dev/lead';
+  var RELAY_SECRET = 'gu_-8LBI_jtmp8EF4vLHt2Xx1I3A6YZ_7Az';
   var TYPES = window.GEOREESTR_DEMO.sectors.map(function(s){ return s.slug + '|' + s.name; });
   TYPES.push('other|Другое');
 
@@ -308,6 +311,20 @@
     var r = await sb.from('georeestr_requests').insert(row);
     if (r.error){ msg('rq-msg', 'Не отправилось: ' + r.error.message, 'err'); return; }
     msg('rq-msg', 'Заявка отправлена ✓ Лаборатория получит её и свяжется.', 'ok');
+    try{
+      var fd = new FormData();
+      fd.set('name', row.org_name || 'ГЕО-РЕЕСТР');
+      fd.set('email', uemail || '');
+      fd.set('source', 'ГЕО-РЕЕСТР · бесплатная заявка');
+      fd.set('page', 'гео-реестр — заявка на исследование');
+      fd.set('message', 'Заявка на бесплатное исследование (ГЕО-РЕЕСТР)'
+        + '\nОрганизация: ' + (row.org_name || '—')
+        + '\nВид бизнеса: ' + typeName(row.business_type) + (row.business_custom ? ' — ' + row.business_custom : '')
+        + '\nГород: ' + (row.city || '—')
+        + '\nСайт: ' + (row.website || '—')
+        + '\nПояснение: ' + (row.details || '—'));
+      fetch(INBOX + '?secret=' + encodeURIComponent(RELAY_SECRET), { method:'POST', body:fd, keepalive:true }).catch(function(){});
+    }catch(e){}
     document.getElementById('rq-form').reset();
     loadRequests();
   };
@@ -349,6 +366,7 @@
       return;
     }
     uid = u.id;
+    uemail = u.email;
     document.getElementById('auth-forms').style.display='none';
     var prof = document.getElementById('profile');
     prof.style.display = 'block';
