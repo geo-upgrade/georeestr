@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ГЕО-РЕЕСТР — каталог AI-видимых компаний</title>
+  <meta name="description" content="Редакторский каталог компаний, которые нейросети видят и рекомендуют. Сектора, топ-списки и оценка DFI от лаборатории GEO-Апгрейд. Включение в каталог — бесплатное.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ГЕО-РЕЕСТР — каталог AI-видимых компаний">
+  <meta property="og:description" content="Компании, которые нейросети видят и рекомендуют. Редакторский каталог лаборатории GEO-Апгрейд. Включение бесплатное.">
+  <meta property="og:locale" content="ru_RU">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="grid-bg">
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html">ГЕО-РЕЕСТР<span>AI VISIBILITY REGISTRY</span></a>
+    <nav class="main">
+      <a href="#reestr">Реестр</a>
+      <a href="#metodika">Методика</a>
+      <a href="https://geo-upgrade.ru">GEO-Апгрейд</a>
+    </nav>
+    <div class="top-sp"></div>
+    <a class="btn ghost" id="nav-auth" href="auth.html">Войти</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="kicker">AI VISIBILITY REGISTRY · ЛАБОРАТОРИЯ GEO-АПГРЕЙД</div>
+      <h1>Компании, которые видят нейросети</h1>
+      <p>Редакторский каталог брендов и экспертов, которых ChatGPT, Perplexity и другие ассистенты находят и рекомендуют. Каждая запись — проверенное исследование лаборатории, а не самозаявка.</p>
+      <span class="free-badge">Включение в каталог — бесплатное, принципиально</span>
+      <p style="margin-top:14px"><span id="hero-count">…</span> компаний в реестре</p>
+    </div>
+  </section>
+
+  <section id="sectors-sec">
+    <div class="wrap">
+      <div class="sec-h"><h2>Сектора</h2><span class="sub">области, исследованные лабораторией</span></div>
+      <div class="chips" id="sectors"></div>
+    </div>
+  </section>
+
+  <section id="reestr">
+    <div class="wrap">
+      <div class="sec-h"><h2>Реестр</h2><span class="sub">поиск и фильтры</span></div>
+      <div class="filters">
+        <input id="q" type="search" placeholder="Поиск по названию или описанию…" aria-label="Поиск">
+        <select id="sector" aria-label="Сектор">
+          <option value="">Все сектора</option>
+        </select>
+        <select id="sort" aria-label="Сортировка">
+          <option value="dfi">По DFI</option>
+          <option value="name">По названию</option>
+        </select>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="metodika">
+    <div class="wrap">
+      <div class="sec-h"><h2>Методика</h2><span class="sub">как компании попадают в реестр</span></div>
+      <div class="method">
+        <div class="card">
+          <h3>Редакторский принцип</h3>
+          <p class="desc">В каталог попадают только компании из независимых исследований лаборатории GEO-Апгрейд. Никаких самозаявок и «платных мест» — порядок в списках определяет видимость в нейросетях, измеренная лабораторией.</p>
+        </div>
+        <div class="card">
+          <h3>Топ-списки по областям</h3>
+          <p class="desc">Основа реестра — топ-списки по секторам: недвижимость, клиники, e-commerce и другие. Сектора пополняются по мере выхода исследований.</p>
+        </div>
+        <div class="card">
+          <h3>Оценка DFI</h3>
+          <p class="desc">Каждая запись несёт фирменную оценку DFI от лаборатории — 10-балльную шкалу цифрового следа бренда в ответах нейросетей.</p>
+        </div>
+        <div class="card">
+          <h3>Бесплатное включение</h3>
+          <p class="desc">Включение компании в реестр — бесплатное по принципу проекта. Монетизация позже, отдельными сервисами — она не влияет на состав каталога.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>ГЕО-РЕЕСТР — проект лаборатории GEO-Апгрейд, Новосибирск</span>
+    <span><a href="https://geo-upgrade.ru">geo-upgrade.ru</a></span>
+  </div>
+</footer>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <button class="close" id="modal-close" aria-label="Закрыть">×</button>
+    <h2 id="m-name"></h2>
+    <div class="meta" id="m-meta"></div>
+    <p id="m-desc"></p>
+    <p class="dfi" id="m-dfi"></p>
+    <p><a id="m-web" target="_blank" rel="noopener"></a></p>
+    <button class="btn" id="m-fav" type="button">♡ В избранное</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
