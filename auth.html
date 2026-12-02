@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход и регистрация — ГЕО-РЕЕСТР</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Вход и регистрация в личный кабинет ГЕО-РЕЕСТРА">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .auth-box{max-width:420px;margin:48px auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px}
+    .auth-box h1{font-size:1.2rem;margin:0 0 6px}
+    .auth-box .sub{color:var(--muted);font-size:.88rem;margin-bottom:18px}
+    .auth-box label{display:block;font-size:.85rem;color:var(--muted);margin:12px 0 4px}
+    .auth-box input{
+      width:100%;background:rgba(13,6,24,.9);border:1px solid var(--line);border-radius:8px;
+      color:var(--fg);padding:11px 14px;font-family:inherit;font-size:.95rem;
+    }
+    .auth-box input:focus{outline:none;border-color:var(--acc-dim)}
+    .auth-box .btn{width:100%;margin-top:16px;text-align:center}
+    .msg{margin-top:12px;font-size:.88rem;min-height:1.2em}
+    .msg.err{color:#FF7A7A}
+    .msg.ok{color:var(--acc)}
+    .switch{background:none;border:none;color:var(--acc);cursor:pointer;font:inherit;font-size:.88rem;padding:0;text-decoration:underline;margin-top:14px}
+    .profile{display:none}
+    .fav-item{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:10px 0;font-size:.92rem}
+    .fav-item a{text-decoration:none;color:var(--fg)}
+  </style>
+</head>
+<body class="grid-bg">
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html">ГЕО-РЕЕСТР<span>AI VISIBILITY REGISTRY</span></a>
+    <div class="top-sp"></div>
+    <a class="btn ghost" href="index.html">← К реестру</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="auth-box" id="auth-forms">
+    <h1 id="f-title">Вход</h1>
+    <div class="sub">Единый аккаунт лаборатории: этот же логин работает на geo-upgrade.ru</div>
+
+    <form id="f-login" style="display:none">
+      <label for="in-email">Email</label>
+      <input id="in-email" type="email" autocomplete="email" required>
+      <label for="in-pass">Пароль</label>
+      <input id="in-pass" type="password" autocomplete="current-password" required>
+      <button class="btn" type="submit">Войти</button>
+      <button class="switch" type="button" data-to="register">Создать аккаунт</button>
+      <button class="switch" type="button" data-to="reset">Забыл пароль</button>
+      <div class="msg" id="f-msg"></div>
+    </form>
+
+    <form id="f-register" style="display:none">
+      <label for="rg-name">Имя или название компании</label>
+      <input id="rg-name" type="text" autocomplete="name" required>
+      <label for="rg-email">Email</label>
+      <input id="rg-email" type="email" autocomplete="email" required>
+      <label for="rg-pass">Пароль (от 8 символов)</label>
+      <input id="rg-pass" type="password" autocomplete="new-password" minlength="8" required>
+      <button class="btn" type="submit">Зарегистрироваться</button>
+      <button class="switch" type="button" data-to="login">Уже есть аккаунт — войти</button>
+      <div class="msg" id="r-msg"></div>
+    </form>
+
+    <form id="f-reset" style="display:none">
+      <label for="rs-email">Email для восстановления</label>
+      <input id="rs-email" type="email" autocomplete="email" required>
+      <button class="btn" type="submit">Отправить ссылку</button>
+      <button class="switch" type="button" data-to="login">Назад к входу</button>
+      <div class="msg" id="s-msg"></div>
+    </form>
+  </div>
+
+  <div class="auth-box profile" id="profile">
+    <h1>Личный кабинет</h1>
+    <div class="sub" id="p-email"></div>
+    <div class="divider" style="margin:14px 0"></div>
+    <div class="sec-h" style="margin-bottom:8px"><h2 style="font-size:1rem">Избранное</h2><span class="sub">компании, которые вы сохранили</span></div>
+    <div id="p-favs"><div class="empty">Список пуст. Откройте реестр и нажмите ♡ у компании.</div></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+      <a class="btn" href="index.html">К реестру</a>
+      <button class="btn ghost" id="p-logout" type="button">Выйти</button>
+    </div>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script>
+(function(){
+  'use strict';
+  var cfg = window.GEOREESTR_SB;
+  var sb = window.supabase.createClient(cfg.url, cfg.key, { auth: { storageKey: cfg.storageKey } });
+
+  function setForm(name){
+    ['f-login','f-register','f-reset'].forEach(function(id){
+      document.getElementById(id).style.display = (id === 'f-'+name) ? 'block' : 'none';
+    });
+    document.getElementById('f-title').textContent = { login:'Вход', register:'Регистрация', reset:'Восстановление пароля' }[name];
+  }
+  function msg(id, text, cls){
+    var el = document.getElementById(id);
+    el.textContent = text || '';
+    el.className = 'msg ' + (cls || '');
+  }
+
+  document.querySelectorAll('.switch').forEach(function(b){
+    b.onclick = function(){ setForm(b.dataset.to); };
+  });
+
+  document.getElementById('f-login').onsubmit = async function(e){
+    e.preventDefault();
+    msg('f-msg');
+    var email = document.getElementById('in-email').value.trim();
+    var r = await sb.auth.signInWithPassword({ email: email, password: document.getElementById('in-pass').value });
+    if (r.error){ msg('f-msg', r.error.message, 'err'); return; }
+    renderProfile();
+  };
+
+  document.getElementById('f-register').onsubmit = async function(e){
+    e.preventDefault();
+    msg('r-msg');
+    var r = await sb.auth.signUp({
+      email: document.getElementById('rg-email').value.trim(),
+      password: document.getElementById('rg-pass').value,
+      options: { data: { full_name: document.getElementById('rg-name').value.trim() } }
+    });
+    if (r.error){ msg('r-msg', r.error.message, 'err'); return; }
+    if (r.data && r.data.session){ renderProfile(); }
+    else { msg('r-msg', 'Аккаунт создан. Проверьте почту для подтверждения, затем войдите.', 'ok'); }
+  };
+
+  document.getElementById('f-reset').onsubmit = async function(e){
+    e.preventDefault();
+    msg('s-msg');
+    var r = await sb.auth.resetPasswordForEmail(document.getElementById('rs-email').value.trim(), {
+      redirectTo: location.origin + location.pathname
+    });
+    if (r.error){ msg('s-msg', r.error.message, 'err'); return; }
+    msg('s-msg', 'Ссылка отправлена на почту.', 'ok');
+  };
+
+  document.getElementById('p-logout').onclick = async function(){
+    await sb.auth.signOut();
+    location.reload();
+  };
+
+  async function renderProfile(){
+    var r = await sb.auth.getSession();
+    var u = (r && r.data && r.data.session) ? r.data.session.user : null;
+    if (!u){ setForm('login'); document.getElementById('auth-forms').style.display='block'; document.getElementById('profile').style.display='none'; return; }
+    document.getElementById('auth-forms').style.display='none';
+    var prof = document.getElementById('profile');
+    prof.style.display = 'block';
+    document.getElementById('p-email').textContent = u.email;
+    var box = document.getElementById('p-favs');
+    box.innerHTML = '';
+    var favs = await sb.from('georeestr_fav').select('company_id, created_at').eq('user_id', u.id).order('created_at', { ascending:false });
+    if (favs.error || !favs.data.length){
+      box.innerHTML = '<div class="empty">Список пуст. Откройте реестр и нажмите ♡ у компании.</div>';
+      return;
+    }
+    var nameOf = {};
+    window.GEOREESTR_DEMO.companies.forEach(function(c){ nameOf[c.id] = c.name; });
+    try{
+      var db = await sb.from('catalog_companies').select('id, name');
+      if (!db.error && db.data) db.data.forEach(function(c){ nameOf[c.id] = c.name; });
+    }catch(_){}
+    favs.data.forEach(function(f){
+      var row = document.createElement('div');
+      row.className = 'fav-item';
+      var a = document.createElement('a');
+      a.href = 'index.html';
+      a.textContent = nameOf[f.company_id] || 'Компания #' + String(f.company_id).slice(0,8);
+      row.appendChild(a);
+      box.appendChild(row);
+    });
+  }
+
+  setForm(new URLSearchParams(location.search).get('mode') || 'login');
+  renderProfile();
+})();
+</script>
+</body>
+</html>
