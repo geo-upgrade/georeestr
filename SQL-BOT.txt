@@ -1,0 +1,58 @@
+-- ГЕО-РЕЕСТР → Telegram-бот: уведомления о новых заявках.
+-- 1) подставь ТОКЕН и CHAT_ID в шаге 3; 2) прогони целиком один раз.
+-- Меняет токен потом так: update private.georeestr_tg set token='...', chat_id='...';
+
+create extension if not exists pg_net;
+
+create schema if not exists private;
+
+create table if not exists private.georeestr_tg (token text, chat_id text);
+alter table private.georeestr_tg enable row level security; -- политик нет: таблицу читает только сервер
+
+-- 3) ВСТАВЬ ТОКЕН И CHAT_ID В СЛЕДУЮЩУЮ СТРОКУ (два места в кавычках):
+insert into private.georeestr_tg (token, chat_id)
+select 'ВСТАВЬ_ТОКЕН_БОТА', 'ВСТАВЬ_CHAT_ID'
+where not exists (select 1 from private.georeestr_tg);
+
+create or replace function private.georeestr_tg_notify()
+returns trigger
+language plpgsql
+security definer
+set search_path = public, net, private, extensions
+as $$
+declare
+  cfg record;
+  txt text;
+begin
+  select * into cfg from private.georeestr_tg limit 1;
+  if cfg is null or cfg.token is null or cfg.token like '%ВСТАВЬ%' then
+    return new; -- токен ещё не вставлен: тихо пропускаем
+  end if;
+  txt := 'НОВАЯ ЗАЯВКА В ГЕО-РЕЕСТР' || chr(10) ||
+    'Организация: ' || coalesce(new.org_name, '—') || chr(10) ||
+    'Вид бизнеса: ' || case new.business_type
+        when 'nedvizhimost' then 'Недвижимость'
+        when 'kliniki' then 'Медицина и клиники'
+        when 'ecommerce' then 'E-commerce'
+        when 'obrazovanie' then 'Образование'
+        when 'autoprodazhi' then 'Авто'
+        when 'restorany' then 'Рестораны и HoReCa'
+        when 'other' then 'Другое'
+        else coalesce(new.business_type, '—') end
+      || coalesce(new.business_custom, '') || chr(10) ||
+    'Город: ' || coalesce(new.city, '—') || chr(10) ||
+    'Сайт: ' || coalesce(new.website, '—') || chr(10) ||
+    'Пояснение: ' || coalesce(new.details, '—') || chr(10) ||
+    'Заявка ' || substr(new.id::text, 1, 8) || ' · ' || coalesce(to_char(new.created_at at time zone 'Asia/Krasnoyarsk', 'DD.MM.YYYY HH24:MI'), '');
+  perform net.http_post(
+    'https://api.telegram.org/bot' || cfg.token || '/sendMessage',
+    jsonb_build_object('chat_id', cfg.chat_id, 'text', txt)
+  );
+  return new;
+end;
+$$;
+
+drop trigger if exists georeestr_request_tg on georeestr_requests;
+create trigger georeestr_request_tg
+  after insert on georeestr_requests
+  for each row execute function private.georeestr_tg_notify();
