@@ -1,0 +1,48 @@
+-- ГЕО-РЕЕСТР — SQL v1. Выполнить ОДИН РАЗ в Supabase (SQL Editor).
+
+-- 1. Каталог компаний (редакторский: запись — только админам, чтение — публичное)
+create table if not exists catalog_companies (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  name text not null,
+  sector text not null,
+  website text,
+  description text,
+  dfi int check (dfi between 0 and 10),
+  published boolean not null default true,
+  added_by text
+);
+alter table catalog_companies enable row level security;
+
+drop policy if exists catalog_public_read on catalog_companies;
+create policy catalog_public_read on catalog_companies
+  for select using (published = true);
+
+drop policy if exists catalog_admin_all on catalog_companies;
+create policy catalog_admin_all on catalog_companies
+  for all to authenticated
+  using ((select user_id from admins where user_id = auth.uid() limit 1) is not null)
+  with check ((select user_id from admins where user_id = auth.uid() limit 1) is not null);
+
+-- 2. Избранное пользователей (своё — да, чужое — нет)
+create table if not exists georeestr_fav (
+  user_id uuid not null,
+  company_id uuid not null,
+  created_at timestamptz not null default now(),
+  primary key (user_id, company_id)
+);
+alter table georeestr_fav enable row level security;
+
+drop policy if exists georeestr_fav_own_select on georeestr_fav;
+create policy georeestr_fav_own_select on georeestr_fav
+  for select using (user_id = auth.uid()
+    or (select user_id from admins where user_id = auth.uid() limit 1) is not null);
+
+drop policy if exists georeestr_fav_own_insert on georeestr_fav;
+create policy georeestr_fav_own_insert on georeestr_fav
+  for insert with check (user_id = auth.uid());
+
+drop policy if exists georeestr_fav_own_delete on georeestr_fav;
+create policy georeestr_fav_own_delete on georeestr_fav
+  for delete using (user_id = auth.uid()
+    or (select user_id from admins where user_id = auth.uid() limit 1) is not null);
