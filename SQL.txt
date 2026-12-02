@@ -1,4 +1,5 @@
--- ГЕО-РЕЕСТР — SQL v1. Выполнить ОДИН РАЗ в Supabase (SQL Editor).
+-- ГЕО-РЕЕСТР — SQL v2. Выполнить ОДИН РАЗ в Supabase (SQL Editor).
+-- Если SQL v1 уже прогнан — можно просто вставить всё: блоки защищены от дублей.
 
 -- 1. Каталог компаний (редакторский: запись — только админам, чтение — публичное)
 create table if not exists catalog_companies (
@@ -45,4 +46,48 @@ create policy georeestr_fav_own_insert on georeestr_fav
 drop policy if exists georeestr_fav_own_delete on georeestr_fav;
 create policy georeestr_fav_own_delete on georeestr_fav
   for delete using (user_id = auth.uid()
+    or (select user_id from admins where user_id = auth.uid() limit 1) is not null);
+
+-- 3. Анкета организации (по строке на пользователя)
+create table if not exists georeestr_profiles (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  updated_at timestamptz not null default now(),
+  org_name text,
+  business_type text,
+  business_custom text,
+  website text,
+  city text,
+  description text
+);
+alter table georeestr_profiles enable row level security;
+
+drop policy if exists georeestr_profiles_own on georeestr_profiles;
+create policy georeestr_profiles_own on georeestr_profiles
+  for all to authenticated
+  using (user_id = auth.uid()
+    or (select user_id from admins where user_id = auth.uid() limit 1) is not null)
+  with check (user_id = auth.uid()
+    or (select user_id from admins where user_id = auth.uid() limit 1) is not null);
+
+-- 4. Заявки на бесплатное исследование вида бизнеса
+create table if not exists georeestr_requests (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  org_name text,
+  business_type text not null,
+  business_custom text,
+  website text,
+  city text,
+  details text,
+  status text not null default 'новая'
+);
+alter table georeestr_requests enable row level security;
+
+drop policy if exists georeestr_requests_own on georeestr_requests;
+create policy georeestr_requests_own on georeestr_requests
+  for all to authenticated
+  using (user_id = auth.uid()
+    or (select user_id from admins where user_id = auth.uid() limit 1) is not null)
+  with check (user_id = auth.uid()
     or (select user_id from admins where user_id = auth.uid() limit 1) is not null);
