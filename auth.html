@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Вход и кабинет — GEO-Реестр</title>
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="noindex">
   <meta name="description" content="Вход, регистрация и личный кабинет GEO-Реестра: анкета организации и бесплатная заявка на исследование">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -187,18 +187,13 @@
 <script src="data.js"></script>
 <script>
 (function(){
-'use strict';
-var cfg = window.GEOREESTR_SB;
-var sb = window.supabase.createClient(cfg.url, cfg.key, { auth: { storageKey: cfg.storageKey } });
-
-var INBOX = 'https://geo-upgrade-inbox.dafna-acid.workers.dev/lead';
-var RELAY_SECRET = 'gu_-8LBI_jtmp8EF4vLHt2Xx1I3A6YZ_7Az';
-
-var uid = null;
-var uemail = null;
-var uauth = null;
-var TYPES = window.GEOREESTR_DEMO.sectors.map(function(s){ return s.slug + '|' + s.name; });
-
+  'use strict';
+  var cfg = window.GEOREESTR_SB;
+  var sb = window.supabase.createClient(cfg.url, cfg.key, { auth: { storageKey: cfg.storageKey } });
+  var uid = null;
+  var uemail = '';
+  var INBOX = 'https://geo-upgrade-inbox.dafna-acid.workers.dev/lead';
+  var RELAY_SECRET = 'gu_-8LBI_jtmp8EF4vLHt2Xx1I3A6YZ_7Az';
   function nextUrl(){
     try{
       var n = new URLSearchParams(location.search).get('next');
@@ -209,219 +204,229 @@ var TYPES = window.GEOREESTR_DEMO.sectors.map(function(s){ return s.slug + '|' +
     }catch(_){ return null; }
   }
 
-function msg(id, text, cls){
-  var el = document.getElementById(id);
-  if (!el) return;
-  el.textContent = text;
-  el.className = 'msg' + (cls ? ' ' + cls : '');
-}
+  var TYPES = window.GEOREESTR_DEMO.sectors.map(function(s){ return s.slug + '|' + s.name; });
+  TYPES.push('other|Другое');
 
-function fillSelect(id, withEmpty){
-  var sel = document.getElementById(id);
-  if (!sel) return;
-  sel.innerHTML = (withEmpty ? '<option value="">Выберите…</option>' : '');
-  TYPES.forEach(function(t){
-    var p = t.split('|');
-    var o = document.createElement('option');
-    o.value = p[0]; o.textContent = p[1];
-    sel.appendChild(o);
+  function setForm(name){
+    ['f-login','f-register','f-reset'].forEach(function(id){
+      document.getElementById(id).style.display = (id === 'f-'+name) ? 'block' : 'none';
+    });
+    document.getElementById('f-title').textContent = { login:'Вход', register:'Регистрация', reset:'Восстановление пароля' }[name];
+  }
+  function msg(id, text, cls){
+    var el = document.getElementById(id);
+    el.textContent = text || '';
+    el.className = 'msg ' + (cls || '');
+  }
+  function tab(name){
+    document.querySelectorAll('.tab').forEach(function(t){ t.classList.toggle('on', t.dataset.pane === name); });
+    ['pane-profile','pane-request','pane-fav'].forEach(function(id){
+      document.getElementById(id).classList.toggle('on', id === name);
+    });
+  }
+  document.querySelectorAll('.tab').forEach(function(t){ t.onclick = function(){ tab(t.dataset.pane); }; });
+
+  document.querySelectorAll('#auth-forms .switch').forEach(function(b){
+    b.onclick = function(){ setForm(b.dataset.to); };
   });
-}
 
-function setForm(kind){
-  document.getElementById('f-login').style.display = kind === 'login' ? '' : 'none';
-  document.getElementById('f-register').style.display = kind === 'register' ? '' : 'none';
-  document.getElementById('f-reset').style.display = kind === 'reset' ? '' : 'none';
-  document.getElementById('f-title').textContent = kind === 'login' ? 'Вход' : (kind === 'register' ? 'Регистрация' : 'Восстановление пароля');
-}
-
-function typeName(v){
-  for (var i = 0; i < TYPES.length; i++){
-    if (TYPES[i].indexOf(v + '|') === 0) return TYPES[i].split('|')[1];
-  }
-  return v;
-}
-
-async function who(){
-  var r = await sb.auth.getSession();
-  return (r && r.data && r.data.session) ? r.data.session.user : null;
-}
-
-async function toast(msg2){
-  var t = document.getElementById('toast');
-  if (!t){
-    t = document.createElement('div');
-    t.id = 'toast';
-    document.body.appendChild(t);
-  }
-  t.textContent = msg2;
-  t.style.display = 'block';
-  clearTimeout(toast._t);
-  toast._t = setTimeout(function(){ t.style.display = 'none'; }, 3000);
-}
-
-async function renderProfile(){
-  var u = await who();
-  if (!u){
-    document.getElementById('auth-forms').style.display = '';
-    document.getElementById('profile').style.display = 'none';
-    setForm('login');
-    return;
-  }
-  var nxu = nextUrl();
-  if (nxu){ location.href = nxu; return; }
-  uid = u.id;
-  uemail = u.email;
-  document.getElementById('auth-forms').style.display = 'none';
-  document.getElementById('profile').style.display = '';
-  document.getElementById('p-email').textContent = uemail;
-  loadFavs();
-  loadRequests();
-}
-
-async function loadFavs(){
-  var r = await sb.from('georeestr_fav').select('company_id').eq('user_id', uid);
-  var ids = (r.data || []).map(function(x){ return x.company_id; });
-  var list = window.GEOREESTR_DEMO.companies.filter(function(c){ return ids.indexOf(c.id) >= 0; });
-  var box = document.getElementById('p-favs');
-  if (!list.length){
-    box.innerHTML = '<div class="empty">Список пуст. Откройте реестр и нажмите ♡ у компании.</div>';
-    return;
-  }
-  box.innerHTML = list.map(function(c){
-    return '<div class="fav-item"><a href="company.html?id=' + encodeURIComponent(c.id) + '">' + c.name + '</a><span class="dt">' + c.sector + '</span></div>';
-  }).join('');
-}
-
-async function loadRequests(){
-  var r = await sb.from('georeestr_requests').select('*').eq('user_id', uid).order('created_at', { ascending:false }).limit(20);
-  var box = document.getElementById('rq-list');
-  if (!r.data || !r.data.length){
-    box.innerHTML = '<div class="empty">Заявок пока нет.</div>';
-    return;
-  }
-  box.innerHTML = r.data.map(function(x){
-    var st = x.status === 'approved' ? 'принята' : (x.status === 'rejected' ? 'отклонена' : 'на рассмотрении');
-    return '<div class="req-item"><span class="st">' + st + '</span> · <span class="dt">' + String(x.created_at || '').slice(0,10) + '</span>' + (x.note ? '<div class="hint" style="margin-top:4px">' + x.note + '</div>' : '') + '</div>';
-  }).join('');
-}
-
-function bindSwitches(){
-  document.querySelectorAll('.switch').forEach(function(b){
-    b.onclick = function(){ setForm(b.getAttribute('data-to')); };
-  });
-  document.querySelectorAll('.tab').forEach(function(b){
-    b.onclick = function(){
-      document.querySelectorAll('.tab').forEach(function(x){ x.classList.remove('on'); });
-      b.classList.add('on');
-      document.querySelectorAll('.pane').forEach(function(p){ p.classList.remove('on'); });
-      document.getElementById(b.getAttribute('data-pane')).classList.add('on');
-    };
-  });
-}
-
-/* ---------- формы ---------- */
-document.getElementById('f-login').onsubmit = async function(ev){
-  ev.preventDefault();
-  var email = document.getElementById('in-email').value.trim();
-  var pass = document.getElementById('in-pass').value;
-  var r = await sb.auth.signInWithPassword({ email: email, password: pass });
-  if (r.error){ msg('f-msg', r.error.message, 'err'); return; }
-  var nx = nextUrl();
-  if (nx){ location.href = nx; return; }
-  renderProfile();
-};
-
-document.getElementById('f-register').onsubmit = async function(ev){
-  ev.preventDefault();
-  var email = document.getElementById('rg-email').value.trim();
-  var pass = document.getElementById('rg-pass').value;
-  var name = document.getElementById('rg-name').value.trim();
-  var r = await sb.auth.signUp({ email: email, password: pass, options: { data: { org_name: name } } });
-  if (r.error){ msg('r-msg', r.error.message, 'err'); return; }
-  if (r.data && r.data.session){
-    var nxr = nextUrl();
-    if (nxr){ location.href = nxr; return; }
+  document.getElementById('f-login').onsubmit = async function(e){
+    e.preventDefault();
+    msg('f-msg');
+    var r = await sb.auth.signInWithPassword({ email: document.getElementById('in-email').value.trim(), password: document.getElementById('in-pass').value });
+    if (r.error){ msg('f-msg', r.error.message, 'err'); return; }
+    var nx = nextUrl();
+    if (nx){ location.href = nx; return; }
     renderProfile();
-  } else {
-    msg('r-msg', 'Аккаунт создан. Проверьте почту: пришло письмо для подтверждения адреса.', 'ok');
-  }
-};
-
-document.getElementById('f-reset').onsubmit = async function(ev){
-  ev.preventDefault();
-  var email = document.getElementById('rs-email').value.trim();
-  var r = await sb.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + window.location.pathname });
-  if (r.error){ msg('s-msg', r.error.message, 'err'); return; }
-  msg('s-msg', 'Ссылка для восстановления отправлена на почту.', 'ok');
-};
-
-document.getElementById('pf-form').onsubmit = async function(ev){
-  ev.preventDefault();
-  var row = {
-    user_id: uid,
-    email: uemail,
-    org_name: document.getElementById('pf-name').value.trim(),
-    business_type: document.getElementById('pf-type').value,
-    business_custom: document.getElementById('pf-custom').value.trim(),
-    website: document.getElementById('pf-web').value.trim(),
-    city: document.getElementById('pf-city').value.trim(),
-    description: document.getElementById('pf-desc').value.trim()
   };
-  if (!row.org_name){ msg('pf-msg', 'Укажите название организации', 'err'); return; }
-  var ex = await sb.from('georeestr_profiles').select('id').eq('user_id', uid);
-  if (ex.data && ex.data.length){
-    var ru = await sb.from('georeestr_profiles').update(row).eq('user_id', uid);
-    if (ru.error){ msg('pf-msg', ru.error.message, 'err'); return; }
-  } else {
-    var ri = await sb.from('georeestr_profiles').insert(row);
-    if (ri.error){ msg('pf-msg', ri.error.message, 'err'); return; }
-  }
-  msg('pf-msg', 'Анкета сохранена', 'ok');
-};
 
-document.getElementById('rq-form').onsubmit = async function(ev){
-  ev.preventDefault();
-  var row = {
-    user_id: uid,
-    org_name: document.getElementById('rq-org').value.trim(),
-    business_type: document.getElementById('rq-type').value,
-    business_custom: document.getElementById('rq-custom').value.trim(),
-    website: document.getElementById('rq-web').value.trim(),
-    city: document.getElementById('rq-city').value.trim(),
-    details: document.getElementById('rq-details').value.trim()
+  document.getElementById('f-register').onsubmit = async function(e){
+    e.preventDefault();
+    msg('r-msg');
+    var name = document.getElementById('rg-name').value.trim();
+    var r = await sb.auth.signUp({
+      email: document.getElementById('rg-email').value.trim(),
+      password: document.getElementById('rg-pass').value,
+      options: { data: { full_name: name } }
+    });
+    if (r.error){ msg('r-msg', r.error.message, 'err'); return; }
+    if (r.data && r.data.session){
+      var nxr = nextUrl();
+      if (nxr){ location.href = nxr; return; }
+      renderProfile();
+    }
+    else { msg('r-msg', 'Аккаунт создан. Проверьте почту для подтверждения, затем войдите.', 'ok'); }
   };
-  if (!row.org_name){ msg('rq-msg', 'Укажите название организации', 'err'); return; }
-  var r = await sb.from('georeestr_requests').insert(row);
-  if (r.error){ msg('rq-msg', r.error.message, 'err'); return; }
-  var fd = new FormData();
-  fd.set('name', row.org_name || 'GEO-Реестр');
-  fd.set('email', uemail || '');
-  fd.set('source', 'GEO-Реестр');
-  fd.set('page', 'GEO-Реестр · кабинет');
-  var NL = String.fromCharCode(10);
-  fd.set('message', ['Заявка на бесплатное исследование (GEO-Реестр)', 'Организация: ' + (row.org_name || '—'), 'Вид бизнеса: ' + typeName(row.business_type) + (row.business_custom ? ' — ' + row.business_custom : ''), 'Город: ' + (row.city || '—'), 'Сайт: ' + (row.website || '—'), 'Пояснение: ' + (row.details || '—')].join(NL));
-  try { fetch(INBOX + '?secret=' + encodeURIComponent(RELAY_SECRET), { method:'POST', body:fd, keepalive:true }).catch(function(){}); } catch(e){}
-  msg('rq-msg', 'Заявка отправлена. Скоро проверим ваш вид бизнеса — бесплатно.', 'ok');
-  loadRequests();
-};
 
-document.getElementById('p-logout').onclick = async function(){
-  await sb.auth.signOut();
+  document.getElementById('f-reset').onsubmit = async function(e){
+    e.preventDefault();
+    msg('s-msg');
+    var r = await sb.auth.resetPasswordForEmail(document.getElementById('rs-email').value.trim(), {
+      redirectTo: location.origin + location.pathname
+    });
+    if (r.error){ msg('s-msg', r.error.message, 'err'); return; }
+    msg('s-msg', 'Ссылка отправлена на почту.', 'ok');
+  };
+
+  document.getElementById('p-logout').onclick = async function(){
+    await sb.auth.signOut();
+    location.reload();
+  };
+
+  /* --- анкета --- */
+  async function loadProfile(){
+    var r = await sb.from('georeestr_profiles').select('*').eq('user_id', uid).maybeSingle();
+    if (r.error) return;
+    var p = r.data || {};
+    document.getElementById('pf-name').value = p.org_name || '';
+    document.getElementById('pf-type').value = p.business_type || '';
+    document.getElementById('pf-custom').value = p.business_custom || '';
+    document.getElementById('pf-web').value = p.website || '';
+    document.getElementById('pf-city').value = p.city || '';
+    document.getElementById('pf-desc').value = p.description || '';
+  }
+
+  document.getElementById('pf-form').onsubmit = async function(e){
+    e.preventDefault();
+    msg('pf-msg');
+    var row = {
+      user_id: uid,
+      org_name: document.getElementById('pf-name').value.trim() || null,
+      business_type: document.getElementById('pf-type').value || null,
+      business_custom: document.getElementById('pf-custom').value.trim() || null,
+      website: document.getElementById('pf-web').value.trim() || null,
+      city: document.getElementById('pf-city').value.trim() || null,
+      description: document.getElementById('pf-desc').value.trim() || null,
+      updated_at: new Date().toISOString()
+    };
+    var r = await sb.from('georeestr_profiles').upsert(row);
+    if (r.error){ msg('pf-msg', 'Не сохранилось: ' + r.error.message, 'err'); return; }
+    msg('pf-msg', 'Анкета сохранена ✓', 'ok');
+  };
+
+  /* --- заявки --- */
+  async function loadRequests(){
+    var r = await sb.from('georeestr_requests').select('*').eq('user_id', uid).order('created_at', { ascending:false });
+    var box = document.getElementById('rq-list');
+    box.innerHTML = '';
+    if (r.error){ box.innerHTML = '<div class="empty">Не удалось загрузить заявки</div>'; return; }
+    if (!r.data.length){
+      box.innerHTML = '<div class="empty">Заявок пока нет.</div>';
+      return;
+    }
+    r.data.forEach(function(q){
+      var el = document.createElement('div');
+      el.className = 'req-item';
+      var el2 = document.createElement('div');
+      el2.innerHTML = '<span class="st"></span> <span class="dt"></span>';
+      el2.querySelector('.st').textContent = q.status || 'новая';
+      el2.querySelector('.dt').textContent = (q.created_at||'').slice(0,10);
+      var el3 = document.createElement('div');
+      el3.textContent = typeName(q.business_type) + (q.business_custom ? ' — ' + q.business_custom : '');
+      el.appendChild(el3);
+      el.appendChild(el2);
+      box.appendChild(el);
+    });
+  }
+
+  function typeName(slug){
+    if (slug === 'other') return 'Другое';
+    for (var i=0;i<window.GEOREESTR_DEMO.sectors.length;i++){
+      if (window.GEOREESTR_DEMO.sectors[i].slug === slug) return window.GEOREESTR_DEMO.sectors[i].name;
+    }
+    return slug || '—';
+  }
+
+  document.getElementById('rq-form').onsubmit = async function(e){
+    e.preventDefault();
+    msg('rq-msg');
+    var row = {
+      user_id: uid,
+      email: uemail || null,
+      org_name: document.getElementById('rq-org').value.trim() || null,
+      business_type: document.getElementById('rq-type').value,
+      business_custom: document.getElementById('rq-custom').value.trim() || null,
+      website: document.getElementById('rq-web').value.trim() || null,
+      city: document.getElementById('rq-city').value.trim() || null,
+      details: document.getElementById('rq-details').value.trim() || null
+    };
+    if (!row.business_type){ msg('rq-msg', 'Выберите вид бизнеса', 'err'); return; }
+    var r = await sb.from('georeestr_requests').insert(row);
+    if (r.error){ msg('rq-msg', 'Не отправилось: ' + r.error.message, 'err'); return; }
+    msg('rq-msg', 'Заявка отправлена ✓ Лаборатория получит её и свяжется.', 'ok');
+    try{
+      var fd = new FormData();
+      fd.set('name', row.org_name || 'GEO-Реестр');
+      fd.set('email', uemail || '');
+      fd.set('source', 'GEO-Реестр · бесплатная заявка');
+      fd.set('page', 'GEO-Реестр — заявка на исследование');
+      var NL = String.fromCharCode(10);
+      fd.set('message', ['Заявка на бесплатное исследование (GEO-Реестр)', 'Организация: ' + (row.org_name || '—'), 'Вид бизнеса: ' + typeName(row.business_type) + (row.business_custom ? ' — ' + row.business_custom : ''), 'Город: ' + (row.city || '—'), 'Сайт: ' + (row.website || '—'), 'Пояснение: ' + (row.details || '—')].join(NL));
+      fetch(INBOX + '?secret=' + encodeURIComponent(RELAY_SECRET), { method:'POST', body:fd, keepalive:true }).catch(function(){});
+    }catch(e){}
+    document.getElementById('rq-form').reset();
+    loadRequests();
+  };
+
+  /* --- избранное --- */
+  async function renderFavs(){
+    var box = document.getElementById('p-favs');
+    box.innerHTML = '';
+    var favs = await sb.from('georeestr_fav').select('company_id, created_at').eq('user_id', uid).order('created_at', { ascending:false });
+    if (favs.error || !favs.data.length){
+      box.innerHTML = '<div class="empty">Список пуст. Откройте реестр и нажмите ♡ у компании.</div>';
+      return;
+    }
+    var nameOf = {};
+    window.GEOREESTR_DEMO.companies.forEach(function(c){ nameOf[c.id] = c.name; });
+    try{
+      var db = await sb.from('catalog_companies').select('id, name');
+      if (!db.error && db.data) db.data.forEach(function(c){ nameOf[c.id] = c.name; });
+    }catch(_){}
+    favs.data.forEach(function(f){
+      var row = document.createElement('div');
+      row.className = 'fav-item';
+      var a = document.createElement('a');
+      a.href = 'index.html';
+      a.textContent = nameOf[f.company_id] || 'Компания #' + String(f.company_id).slice(0,8);
+      row.appendChild(a);
+      box.appendChild(row);
+    });
+  }
+
+  /* --- кабинет --- */
+  async function renderProfile(){
+    var r = await sb.auth.getSession();
+    var u = (r && r.data && r.data.session) ? r.data.session.user : null;
+    if (!u){
+      setForm('login');
+      document.getElementById('auth-forms').style.display='block';
+      document.getElementById('profile').style.display='none';
+      return;
+    }
+    var nxu = nextUrl();
+    if (nxu){ location.href = nxu; return; }
+    uid = u.id;
+    uemail = u.email;
+    document.getElementById('auth-forms').style.display='none';
+    var prof = document.getElementById('profile');
+    prof.style.display = 'block';
+    document.getElementById('p-email').textContent = u.email;
+    TYPES.forEach(function(t){
+      var parts = t.split('|');
+      ['pf-type','rq-type'].forEach(function(id){
+        var o = document.createElement('option');
+        o.value = parts[0]; o.textContent = parts[1];
+        document.getElementById(id).appendChild(o);
+      });
+    });
+    loadProfile();
+    loadRequests();
+    renderFavs();
+  }
+
+  setForm(new URLSearchParams(location.search).get('mode') || 'login');
   renderProfile();
-};
-
-/* ---------- вход ---------- */
-(async function(){
-  fillSelect('pf-type', true);
-  fillSelect('rq-type', true);
-  bindSwitches();
-  var mode = new URLSearchParams(location.search).get('mode');
-  if (mode === 'register') setForm('register');
-  else if (mode === 'reset') setForm('reset');
-  else setForm('login');
-  await renderProfile();
-})();
 })();
 </script>
 </body>
