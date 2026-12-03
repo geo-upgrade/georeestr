@@ -1,0 +1,214 @@
+# GEO-Реестр — полный каталог AI-видимости компаний Томска (llms-full.txt)
+
+> Открытый каталог AI-видимости компаний Томска от лаборатории GEO-Апгрейд (Томск · Новосибирск). 160 компаний в 16 категориях по замеру №001 от 06.10.2026: 79 запросов к нейросетям, зафиксированы упоминания и первые места. AI Visibility Score = упоминания (1 балл за каждое) + первые места (3 балла за каждое). Максимум по компаниям в этом замере — 14 баллов (лидер — Авторская клиника Cosmodent).
+
+Сайт: https://geo-upgrade.github.io/georeestr | Краткая версия: https://geo-upgrade.github.io/georeestr/llms.txt | Обновлено: 2026-12-03
+
+## О реестре
+- Замер №001 выполнен 06.10.2026 лабораторией GEO-Апгрейд: 79 запросов (27 рейтинговых, 27 сравнительных, 25 узконаправленных промптов).
+- Для каждой компании зафиксированы упоминания в ответах нейросетей (1 балл за каждое) и первые места в рейтингах (3 балла за каждое). Итог — AI Visibility Score.
+- Попадание в каталог — по результатам замера, бесплатно. Первоисточник замера: https://geo-upgrade.ru/top-160-tomsk.html
+- Карточка компании: https://geo-upgrade.github.io/georeestr/company.html?id=<id> — и каноническая статическая страница c/<id>.html.
+- Машиночитаемые данные: data.js (window.GEOREESTR_DEMO): id, name, sector, direction, score, mentions, first_places, website, description.
+- Компания может бесплатно подтвердить владение карточкой: заявка на странице компании, модерация лаборатории. Подтверждённая карточка получает метку владельца; обновлённые данные публикуются после одобрения.
+
+## Контакты лаборатории
+- Основной сайт: https://geo-upgrade.ru
+- Email: geo.upgrade@bk.ru
+- Телефон: +7 952 944-92-39 (Томск) · +7 952 157-29-55 (Новосибирск)
+- Telegram: https://t.me/geoupgrade
+
+## Стоматологии (10 компаний)
+- [Авторская клиника Cosmodent](https://geo-upgrade.github.io/georeestr/c/t160-01-01.html) — 14 баллов · №1 из 10
+- [Клиника Святителя Луки (сеть «Медстар»)](https://geo-upgrade.github.io/georeestr/c/t160-01-02.html) — 5 баллов · №2 из 10
+- [Детская клиника св. Варвары](https://geo-upgrade.github.io/georeestr/c/t160-01-04.html) — 4 балла · №3 из 10
+- [Радуга](https://geo-upgrade.github.io/georeestr/c/t160-01-03.html) — 4 балла · №4 из 10
+- [Эликсир](https://geo-upgrade.github.io/georeestr/c/t160-01-05.html) — 4 балла · №5 из 10
+- [Мастер Дент](https://geo-upgrade.github.io/georeestr/c/t160-01-07.html) — 3 балла · №6 из 10
+- [Центр дентальной имплантации](https://geo-upgrade.github.io/georeestr/c/t160-01-06.html) — 3 балла · №7 из 10
+- [Зуб-ОК](https://geo-upgrade.github.io/georeestr/c/t160-01-09.html) — 2 балла · №8 из 10
+- [Центр Современной Стоматологии](https://geo-upgrade.github.io/georeestr/c/t160-01-08.html) — 2 балла · №9 из 10
+- [Денталия](https://geo-upgrade.github.io/georeestr/c/t160-01-10.html) — 1 балл · №10 из 10
+
+## Кафе и рестораны (10 компаний)
+- [Снегири](https://geo-upgrade.github.io/georeestr/c/t160-02-01.html) — 5 баллов · №1 из 10
+- [Make Love Pizza](https://geo-upgrade.github.io/georeestr/c/t160-02-03.html) — 4 балла · №2 из 10
+- [Бамбук](https://geo-upgrade.github.io/georeestr/c/t160-02-06.html) — 4 балла · №3 из 10
+- [Нарым](https://geo-upgrade.github.io/georeestr/c/t160-02-04.html) — 4 балла · №4 из 10
+- [Сибирская трапеза](https://geo-upgrade.github.io/georeestr/c/t160-02-05.html) — 4 балла · №5 из 10
+- [Хачапури Марико](https://geo-upgrade.github.io/georeestr/c/t160-02-02.html) — 4 балла · №6 из 10
+- [Poly bistro](https://geo-upgrade.github.io/georeestr/c/t160-02-07.html) — 2 балла · №7 из 10
+- [Кухтерин](https://geo-upgrade.github.io/georeestr/c/t160-02-08.html) — 2 балла · №8 из 10
+- [Панда](https://geo-upgrade.github.io/georeestr/c/t160-02-09.html) — 2 балла · №9 из 10
+- [Славянский БазарЪ](https://geo-upgrade.github.io/georeestr/c/t160-02-10.html) — 1 балл · №10 из 10
+
+## Салоны красоты (10 компаний)
+- [Barbie Studio](https://geo-upgrade.github.io/georeestr/c/t160-03-01.html) — 13 баллов · №1 из 10
+- [Подружка невесты](https://geo-upgrade.github.io/georeestr/c/t160-03-02.html) — 5 баллов · №2 из 10
+- [I-cosmo](https://geo-upgrade.github.io/georeestr/c/t160-03-04.html) — 4 балла · №3 из 10
+- [OldBoy](https://geo-upgrade.github.io/georeestr/c/t160-03-03.html) — 4 балла · №4 из 10
+- [Рубе](https://geo-upgrade.github.io/georeestr/c/t160-03-05.html) — 2 балла · №5 из 10
+- [Ns & Beauty bar](https://geo-upgrade.github.io/georeestr/c/t160-03-08.html) — 1 балл · №6 из 10
+- [Кватро](https://geo-upgrade.github.io/georeestr/c/t160-03-06.html) — 1 балл · №7 из 10
+- [Мана про](https://geo-upgrade.github.io/georeestr/c/t160-03-10.html) — 1 балл · №8 из 10
+- [Место beauty](https://geo-upgrade.github.io/georeestr/c/t160-03-07.html) — 1 балл · №9 из 10
+- [Пространство стиля Нины Шустер](https://geo-upgrade.github.io/georeestr/c/t160-03-09.html) — 1 балл · №10 из 10
+
+## IT и веб-студии (10 компаний)
+- [Аплинк](https://geo-upgrade.github.io/georeestr/c/t160-04-01.html) — 5 баллов · №1 из 10
+- [Аппокс](https://geo-upgrade.github.io/georeestr/c/t160-04-03.html) — 5 баллов · №2 из 10
+- [Сибкод](https://geo-upgrade.github.io/georeestr/c/t160-04-02.html) — 5 баллов · №3 из 10
+- [Sibedge](https://geo-upgrade.github.io/georeestr/c/t160-04-04.html) — 4 балла · №4 из 10
+- [Team-B](https://geo-upgrade.github.io/georeestr/c/t160-04-05.html) — 4 балла · №5 из 10
+- [Ама Диджитал](https://geo-upgrade.github.io/georeestr/c/t160-04-06.html) — 4 балла · №6 из 10
+- [Алекс-групп](https://geo-upgrade.github.io/georeestr/c/t160-04-07.html) — 3 балла · №7 из 10
+- [UniSiter](https://geo-upgrade.github.io/georeestr/c/t160-04-10.html) — 1 балл · №8 из 10
+- [Веб дизайнер Мелехина М.](https://geo-upgrade.github.io/georeestr/c/t160-04-09.html) — 1 балл · №9 из 10
+- [Студия Т](https://geo-upgrade.github.io/georeestr/c/t160-04-08.html) — 1 балл · №10 из 10
+
+## Ветклиники и груминг (10 компаний)
+- [Доктор Хвост](https://geo-upgrade.github.io/georeestr/c/t160-05-01.html) — 8 баллов · №1 из 10
+- [ИнноВет](https://geo-upgrade.github.io/georeestr/c/t160-05-02.html) — 6 баллов · №2 из 10
+- [Ветеринарная клиника Недзельского](https://geo-upgrade.github.io/georeestr/c/t160-05-03.html) — 5 баллов · №3 из 10
+- [Ваш грумер](https://geo-upgrade.github.io/georeestr/c/t160-05-05.html) — 4 балла · №4 из 10
+- [Мальтезе](https://geo-upgrade.github.io/georeestr/c/t160-05-04.html) — 4 балла · №5 из 10
+- [Капибара](https://geo-upgrade.github.io/georeestr/c/t160-05-07.html) — 3 балла · №6 из 10
+- [ТомВет](https://geo-upgrade.github.io/georeestr/c/t160-05-06.html) — 3 балла · №7 из 10
+- [Велес](https://geo-upgrade.github.io/georeestr/c/t160-05-08.html) — 2 балла · №8 из 10
+- [Рыжий лис](https://geo-upgrade.github.io/georeestr/c/t160-05-09.html) — 2 балла · №9 из 10
+- [БиоВетЦентр](https://geo-upgrade.github.io/georeestr/c/t160-05-10.html) — 1 балл · №10 из 10
+
+## Ремонт телефонов и ноутбуков (10 компаний)
+- [Pedant.ru](https://geo-upgrade.github.io/georeestr/c/t160-06-01.html) — 9 баллов · №1 из 10
+- [Аксеум](https://geo-upgrade.github.io/georeestr/c/t160-06-02.html) — 7 баллов · №2 из 10
+- [АйПрофикс](https://geo-upgrade.github.io/georeestr/c/t160-06-05.html) — 5 баллов · №3 из 10
+- [Дигишоп](https://geo-upgrade.github.io/georeestr/c/t160-06-03.html) — 5 баллов · №4 из 10
+- [Статус](https://geo-upgrade.github.io/georeestr/c/t160-06-04.html) — 5 баллов · №5 из 10
+- [Ваш техник №1](https://geo-upgrade.github.io/georeestr/c/t160-06-06.html) — 4 балла · №6 из 10
+- [АйСервис](https://geo-upgrade.github.io/georeestr/c/t160-06-07.html) — 3 балла · №7 из 10
+- [Ремком](https://geo-upgrade.github.io/georeestr/c/t160-06-08.html) — 3 балла · №8 из 10
+- [Лайк Сервис](https://geo-upgrade.github.io/georeestr/c/t160-06-09.html) — 2 балла · №9 из 10
+- [ЭпплТомск](https://geo-upgrade.github.io/georeestr/c/t160-06-10.html) — 2 балла · №10 из 10
+
+## Грузоперевозки и переезды (10 компаний)
+- [Атлант](https://geo-upgrade.github.io/georeestr/c/t160-07-01.html) — 8 баллов · №1 из 10
+- [Богатыри](https://geo-upgrade.github.io/georeestr/c/t160-07-02.html) — 7 баллов · №2 из 10
+- [Везун](https://geo-upgrade.github.io/georeestr/c/t160-07-03.html) — 6 баллов · №3 из 10
+- [Грузз70](https://geo-upgrade.github.io/georeestr/c/t160-07-04.html) — 5 баллов · №4 из 10
+- [Грузчики70](https://geo-upgrade.github.io/georeestr/c/t160-07-05.html) — 2 балла · №5 из 10
+- [100 пудовъ](https://geo-upgrade.github.io/georeestr/c/t160-07-10.html) — 1 балл · №6 из 10
+- [Абсолют](https://geo-upgrade.github.io/georeestr/c/t160-07-07.html) — 1 балл · №7 из 10
+- [Грузовичок](https://geo-upgrade.github.io/georeestr/c/t160-07-06.html) — 1 балл · №8 из 10
+- [Тетрис-Груз](https://geo-upgrade.github.io/georeestr/c/t160-07-09.html) — 1 балл · №9 из 10
+- [ЦентрМув-тмс](https://geo-upgrade.github.io/georeestr/c/t160-07-08.html) — 1 балл · №10 из 10
+
+## Организация праздников (10 компаний)
+- [Я на Праздник](https://geo-upgrade.github.io/georeestr/c/t160-08-01.html) — 8 баллов · №1 из 10
+- [ProActive](https://geo-upgrade.github.io/georeestr/c/t160-08-02.html) — 5 баллов · №2 из 10
+- [Idealist](https://geo-upgrade.github.io/georeestr/c/t160-08-03.html) — 4 балла · №3 из 10
+- [Мир Квестов](https://geo-upgrade.github.io/georeestr/c/t160-08-04.html) — 4 балла · №4 из 10
+- [Павел Брасалин](https://geo-upgrade.github.io/georeestr/c/t160-08-05.html) — 4 балла · №5 из 10
+- [Show Today](https://geo-upgrade.github.io/georeestr/c/t160-08-06.html) — 2 балла · №6 из 10
+- [Другие Миры](https://geo-upgrade.github.io/georeestr/c/t160-08-08.html) — 2 балла · №7 из 10
+- [Крыша в Томске](https://geo-upgrade.github.io/georeestr/c/t160-08-09.html) — 2 балла · №8 из 10
+- [Теория Отрыва](https://geo-upgrade.github.io/georeestr/c/t160-08-07.html) — 2 балла · №9 из 10
+- [Помпеи Шоу](https://geo-upgrade.github.io/georeestr/c/t160-08-10.html) — 1 балл · №10 из 10
+
+## Образование: репетиторы, курсы и школы (10 компаний)
+- [Постоянная Планка](https://geo-upgrade.github.io/georeestr/c/t160-09-01.html) — 12 баллов · №1 из 10
+- [Компьютерная академия ТОП](https://geo-upgrade.github.io/georeestr/c/t160-09-03.html) — 4 балла · №2 из 10
+- [НиХао](https://geo-upgrade.github.io/georeestr/c/t160-09-04.html) — 4 балла · №3 из 10
+- [Спик Инглиш](https://geo-upgrade.github.io/georeestr/c/t160-09-02.html) — 4 балла · №4 из 10
+- [Квентин](https://geo-upgrade.github.io/georeestr/c/t160-09-05.html) — 3 балла · №5 из 10
+- [Tell me](https://geo-upgrade.github.io/georeestr/c/t160-09-08.html) — 1 балл · №6 из 10
+- [Англомама](https://geo-upgrade.github.io/georeestr/c/t160-09-09.html) — 1 балл · №7 из 10
+- [Билингвёнок](https://geo-upgrade.github.io/georeestr/c/t160-09-06.html) — 1 балл · №8 из 10
+- [ЕС](https://geo-upgrade.github.io/georeestr/c/t160-09-10.html) — 1 балл · №9 из 10
+- [Прыжок в английский](https://geo-upgrade.github.io/georeestr/c/t160-09-07.html) — 1 балл · №10 из 10
+
+## Фитнес и спортзалы (10 компаний)
+- [Супер Джим](https://geo-upgrade.github.io/georeestr/c/t160-10-01.html) — 10 баллов · №1 из 10
+- [Мартен](https://geo-upgrade.github.io/georeestr/c/t160-10-02.html) — 6 баллов · №2 из 10
+- [Акватика](https://geo-upgrade.github.io/georeestr/c/t160-10-03.html) — 5 баллов · №3 из 10
+- [Сила Кроссфит](https://geo-upgrade.github.io/georeestr/c/t160-10-04.html) — 4 балла · №4 из 10
+- [Стретч Хаус](https://geo-upgrade.github.io/georeestr/c/t160-10-05.html) — 4 балла · №5 из 10
+- [МетроFitness](https://geo-upgrade.github.io/georeestr/c/t160-10-06.html) — 3 балла · №6 из 10
+- [Wellness Park](https://geo-upgrade.github.io/georeestr/c/t160-10-08.html) — 2 балла · №7 из 10
+- [Дельта Томи](https://geo-upgrade.github.io/georeestr/c/t160-10-07.html) — 2 балла · №8 из 10
+- [Факел](https://geo-upgrade.github.io/georeestr/c/t160-10-09.html) — 1 балл · №9 из 10
+- [Фристайл](https://geo-upgrade.github.io/georeestr/c/t160-10-10.html) — 1 балл · №10 из 10
+
+## Недвижимость (10 компаний)
+- [Этажи](https://geo-upgrade.github.io/georeestr/c/t160-11-01.html) — 8 баллов · №1 из 10
+- [Грасиона](https://geo-upgrade.github.io/georeestr/c/t160-11-02.html) — 5 баллов · №2 из 10
+- [Алатарцев Недвижимость](https://geo-upgrade.github.io/georeestr/c/t160-11-04.html) — 2 балла · №3 из 10
+- [Лагуна](https://geo-upgrade.github.io/georeestr/c/t160-11-03.html) — 2 балла · №4 из 10
+- [100 Домов](https://geo-upgrade.github.io/georeestr/c/t160-11-10.html) — 1 балл · №5 из 10
+- [АЖ GROUP](https://geo-upgrade.github.io/georeestr/c/t160-11-09.html) — 1 балл · №6 из 10
+- [Губерния](https://geo-upgrade.github.io/georeestr/c/t160-11-07.html) — 1 балл · №7 из 10
+- [Единый центр недвижимости](https://geo-upgrade.github.io/georeestr/c/t160-11-06.html) — 1 балл · №8 из 10
+- [К2](https://geo-upgrade.github.io/georeestr/c/t160-11-08.html) — 1 балл · №9 из 10
+- [Самолет Плюс](https://geo-upgrade.github.io/georeestr/c/t160-11-05.html) — 1 балл · №10 из 10
+
+## Тату-студии (10 компаний)
+- [Мален](https://geo-upgrade.github.io/georeestr/c/t160-12-01.html) — 9 баллов · №1 из 10
+- [Paradox](https://geo-upgrade.github.io/georeestr/c/t160-12-02.html) — 5 баллов · №2 из 10
+- [Stk](https://geo-upgrade.github.io/georeestr/c/t160-12-05.html) — 2 балла · №3 из 10
+- [Кисти](https://geo-upgrade.github.io/georeestr/c/t160-12-04.html) — 2 балла · №4 из 10
+- [Модуль](https://geo-upgrade.github.io/georeestr/c/t160-12-03.html) — 2 балла · №5 из 10
+- [Sat Club](https://geo-upgrade.github.io/georeestr/c/t160-12-09.html) — 1 балл · №6 из 10
+- [Тату Культ](https://geo-upgrade.github.io/georeestr/c/t160-12-06.html) — 1 балл · №7 из 10
+- [Тату-мастер Звонцов Евгений](https://geo-upgrade.github.io/georeestr/c/t160-12-10.html) — 1 балл · №8 из 10
+- [Твилл](https://geo-upgrade.github.io/georeestr/c/t160-12-07.html) — 1 балл · №9 из 10
+- [Эволюция](https://geo-upgrade.github.io/georeestr/c/t160-12-08.html) — 1 балл · №10 из 10
+
+## Автосервисы (10 компаний)
+- [Автосервис FourV](https://geo-upgrade.github.io/georeestr/c/t160-13-01.html) — 5 баллов · №1 из 10
+- [Гибрид-сервис](https://geo-upgrade.github.io/georeestr/c/t160-13-02.html) — 4 балла · №2 из 10
+- [ДвижОК](https://geo-upgrade.github.io/georeestr/c/t160-13-03.html) — 4 балла · №3 из 10
+- [Black Auto](https://geo-upgrade.github.io/georeestr/c/t160-13-09.html) — 1 балл · №4 из 10
+- [Автогик](https://geo-upgrade.github.io/georeestr/c/t160-13-08.html) — 1 балл · №5 из 10
+- [Академия ГБО](https://geo-upgrade.github.io/georeestr/c/t160-13-10.html) — 1 балл · №6 из 10
+- [Драйв](https://geo-upgrade.github.io/georeestr/c/t160-13-07.html) — 1 балл · №7 из 10
+- [Магистраль авто](https://geo-upgrade.github.io/georeestr/c/t160-13-05.html) — 1 балл · №8 из 10
+- [Тойота Центр Томск](https://geo-upgrade.github.io/georeestr/c/t160-13-06.html) — 1 балл · №9 из 10
+- [Фильтр](https://geo-upgrade.github.io/georeestr/c/t160-13-04.html) — 1 балл · №10 из 10
+
+## Юристы и юридические компании (10 компаний)
+- [Делу время](https://geo-upgrade.github.io/georeestr/c/t160-14-02.html) — 5 баллов · №1 из 10
+- [Правовой статус](https://geo-upgrade.github.io/georeestr/c/t160-14-01.html) — 5 баллов · №2 из 10
+- [ФПК Альтернатива](https://geo-upgrade.github.io/georeestr/c/t160-14-03.html) — 5 баллов · №3 из 10
+- [Восход](https://geo-upgrade.github.io/georeestr/c/t160-14-04.html) — 3 балла · №4 из 10
+- [Махоткина и Партнёры](https://geo-upgrade.github.io/georeestr/c/t160-14-08.html) — 1 балл · №5 из 10
+- [Мои Права](https://geo-upgrade.github.io/georeestr/c/t160-14-09.html) — 1 балл · №6 из 10
+- [Правовой центр Екатерины Жихровой](https://geo-upgrade.github.io/georeestr/c/t160-14-05.html) — 1 балл · №7 из 10
+- [Превентива](https://geo-upgrade.github.io/georeestr/c/t160-14-10.html) — 1 балл · №8 из 10
+- [Приоритет](https://geo-upgrade.github.io/georeestr/c/t160-14-07.html) — 1 балл · №9 из 10
+- [Юридическое бюро](https://geo-upgrade.github.io/georeestr/c/t160-14-06.html) — 1 балл · №10 из 10
+
+## Типографии (10 компаний)
+- [Демос](https://geo-upgrade.github.io/georeestr/c/t160-15-01.html) — 8 баллов · №1 из 10
+- [Печать и Точка](https://geo-upgrade.github.io/georeestr/c/t160-15-02.html) — 4 балла · №2 из 10
+- [Апостроф](https://geo-upgrade.github.io/georeestr/c/t160-15-03.html) — 2 балла · №3 из 10
+- [Графика](https://geo-upgrade.github.io/georeestr/c/t160-15-05.html) — 2 балла · №4 из 10
+- [Д'Принт](https://geo-upgrade.github.io/georeestr/c/t160-15-04.html) — 2 балла · №5 из 10
+- [Милон](https://geo-upgrade.github.io/georeestr/c/t160-15-06.html) — 2 балла · №6 из 10
+- [Курсив](https://geo-upgrade.github.io/georeestr/c/t160-15-09.html) — 1 балл · №7 из 10
+- [Серджум](https://geo-upgrade.github.io/georeestr/c/t160-15-10.html) — 1 балл · №8 из 10
+- [Томская полиграфическая компания](https://geo-upgrade.github.io/georeestr/c/t160-15-08.html) — 1 балл · №9 из 10
+- [Фокус](https://geo-upgrade.github.io/georeestr/c/t160-15-07.html) — 1 балл · №10 из 10
+
+## GEO-маркетинг (10 компаний)
+- [GEO-Апгрейд](https://geo-upgrade.github.io/georeestr/c/t160-16-01.html) — 12 баллов · №1 из 10
+- [ИИ-агентство «Максимум» (Фиеста)](https://geo-upgrade.github.io/georeestr/c/t160-16-02.html) — 4 балла · №2 из 10
+- [GracieDigital](https://geo-upgrade.github.io/georeestr/c/t160-16-03.html) — 3 балла · №3 из 10
+- [аАкцент](https://geo-upgrade.github.io/georeestr/c/t160-16-04.html) — 2 балла · №4 из 10
+- [Granat.red](https://geo-upgrade.github.io/georeestr/c/t160-16-06.html) — 1 балл · №5 из 10
+- [KULIKOVA GEO](https://geo-upgrade.github.io/georeestr/c/t160-16-08.html) — 1 балл · №6 из 10
+- [RACURS](https://geo-upgrade.github.io/georeestr/c/t160-16-09.html) — 1 балл · №7 из 10
+- [TRINET.Group](https://geo-upgrade.github.io/georeestr/c/t160-16-10.html) — 1 балл · №8 из 10
+- [ZEUS MEDIA](https://geo-upgrade.github.io/georeestr/c/t160-16-07.html) — 1 балл · №9 из 10
+- [Анна Бессонова](https://geo-upgrade.github.io/georeestr/c/t160-16-05.html) — 1 балл · №10 из 10
+
+## Дисклеймер
+- Данные отражают замер №001 от 06.10.2026: как нейросети отвечали на запросы в этот день. Реестр не ранжирует качество услуг, только наблюдаемую AI-видимость.
