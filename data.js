@@ -167,7 +167,7 @@ window.GEOREESTR_DEMO = {
     { id: 't160-15-01', name: 'Демос', sector: 'tipografii', website: '', score: 8, mentions: 2, first_places: 2, direction: 'широкий профиль', description: '№1 в «Типографии»: 2 уп. + 2×№1.' },
     { id: 't160-15-02', name: 'Печать и Точка', sector: 'tipografii', website: '', score: 4, mentions: 1, first_places: 1, direction: 'срочная полиграфия', description: '№2 в «Типографии»: 1 уп. + 1×№1.' },
     { id: 't160-15-03', name: 'Апостроф', sector: 'tipografii', website: '', score: 2, mentions: 2, first_places: 0, direction: 'срочная полиграфия', description: '№3 в «Типографии»: 2 уп. + 0×№1.' },
-    { id: 't160-15-04', name: 'Д\\'Принт', sector: 'tipografii', website: '', score: 2, mentions: 2, first_places: 0, direction: 'срочная полиграфия', description: '№4 в «Типографии»: 2 уп. + 0×№1.' },
+    { id: 't160-15-04', name: 'Д\'Принт', sector: 'tipografii', website: '', score: 2, mentions: 2, first_places: 0, direction: 'срочная полиграфия', description: '№4 в «Типографии»: 2 уп. + 0×№1.' },
     { id: 't160-15-05', name: 'Графика', sector: 'tipografii', website: '', score: 2, mentions: 2, first_places: 0, direction: 'широкий профиль', description: '№5 в «Типографии»: 2 уп. + 0×№1.' },
     { id: 't160-15-06', name: 'Милон', sector: 'tipografii', website: '', score: 2, mentions: 2, first_places: 0, direction: 'широкий профиль', description: '№6 в «Типографии»: 2 уп. + 0×№1.' },
     { id: 't160-15-07', name: 'Фокус', sector: 'tipografii', website: '', score: 1, mentions: 1, first_places: 0, direction: 'широкий профиль', description: '№7 в «Типографии»: 1 уп. + 0×№1.' },
