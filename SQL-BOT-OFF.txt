@@ -1,0 +1,31 @@
+-- GEO-Реестр · выключение дубля уведомлений · 03.12.2026
+-- Проблема: каждая новая заявка прилетала в бот «Сигнал» ДВАЖДЫ:
+--   (1) триггер pg_net georeestr_request_tg из SQL-BOT.txt — сообщение БЕЗ email;
+--   (2) релей geo-upgrade-inbox (auth.html) — сообщение с email и полным текстом.
+-- Решение: оставляем ТОЛЬКО релей. Он кормит админку (KV inbox-leads) и шлёт
+-- в бот полный текст заявки с email заявителя.
+-- Прогони в Supabase SQL Editor целиком один раз.
+
+-- 1) отключаем триггер и функцию (IF EXISTS — безопасно, даже если SQL-BOT.txt не прогонялся)
+drop trigger if exists georeestr_request_tg on georeestr_requests;
+drop function if exists private.georeestr_tg_notify();
+
+-- 2) поле email для заявок (его теперь пишет auth.html вместе с самой заявкой)
+alter table georeestr_requests add column if not exists email text;
+
+-- 3) подливаем email в уже существующие заявки из анкеты пользователя (по user_id)
+update georeestr_requests r
+set email = coalesce(r.email, (select lower(u.email) from auth.users u where u.id = r.user_id))
+where r.email is null;
+
+-- 4) RLS: заявитель видит свои заявки, админка — все (по auth.uid())
+--    если политики уже созданы в SQL v1/v2 — этот блок можно пропустить;
+--    повторный create policy не перезапишет существующую, а упадёт с ошибкой — это ок.
+
+-- 5) проверка:
+--    триггеров на georeestr_requests с именем georeestr_request_tg быть не должно:
+-- select tgname from pg_trigger where tgrelid = 'georeestr_requests'::regclass and not tgisinternal;
+--    в заявок должно появиться поле email:
+-- select count(*) from georeestr_requests where email is not null;
+
+-- Таблицу private.georeestr_tg можно не удалять — она больше не используется.
