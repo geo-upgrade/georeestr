@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Компания · GEO-Реестр</title>
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="Карточка компании в каталоге AI-видимых компаний лаборатории GEO-Апгрейд: метрика замера, подтверждение владения и правки через модерацию.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json" id="c-ld"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html">GEO-РЕЕСТР<span>AI VISIBILITY CATALOGUE</span></a>
+    <nav class="main"><a href="index.html#reestr">Реестр</a><a href="index.html#metodika">Методика</a></nav>
+    <span class="top-sp"></span>
+    <a class="btn ghost" id="nav-auth" href="auth.html">Войти</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap company-wrap">
+    <p class="kicker" id="c-crumb">ЗАМЕР №001 · 06.10.2026</p>
+    <h1 id="c-title">Компания</h1>
+    <p class="desc" id="c-meta" style="margin:6px 0 0"></p>
+    <div id="c-metric" class="card" style="padding:20px;margin:18px 0 6px"></div>
+    <div id="c-owner-data" style="display:none"></div>
+    <section style="padding:26px 0 0">
+      <div class="sec-h"><h2>Владелец карточки</h2><span class="sub">подтверждение владения и правки через модерацию</span></div>
+      <div id="c-owner"></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>GEO-РЕЕСТР · лаборатория GEO-Апгрейд</span>
+    <span><a href="index.html">Каталог</a> · <a href="https://geo-upgrade.ru">geo-upgrade.ru</a></span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="company.js"></script>
+</body>
+</html>
