@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Вход и кабинет — ГЕО-РЕЕСТР</title>
+  <title>Вход и кабинет — GEO-Реестр</title>
   <meta name="robots" content="noindex">
-  <meta name="description" content="Вход, регистрация и личный кабинет ГЕО-РЕЕСТРА: анкета организации и бесплатная заявка на исследование">
+  <meta name="description" content="Вход, регистрация и личный кабинет GEO-Реестра: анкета организации и бесплатная заявка на исследование">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
@@ -46,7 +46,7 @@
 
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="index.html">ГЕО-РЕЕСТР<span>AI VISIBILITY REGISTRY</span></a>
+    <a class="brand" href="index.html">GEO-Реестр<span>AI Visibility Catalogue</span></a>
     <div class="top-sp"></div>
     <a class="btn ghost" href="index.html">← К реестру</a>
   </div>
@@ -313,11 +313,11 @@
     msg('rq-msg', 'Заявка отправлена ✓ Лаборатория получит её и свяжется.', 'ok');
     try{
       var fd = new FormData();
-      fd.set('name', row.org_name || 'ГЕО-РЕЕСТР');
+      fd.set('name', row.org_name || 'GEO-Реестр');
       fd.set('email', uemail || '');
-      fd.set('source', 'ГЕО-РЕЕСТР · бесплатная заявка');
-      fd.set('page', 'гео-реестр — заявка на исследование');
-      fd.set('message', 'Заявка на бесплатное исследование (ГЕО-РЕЕСТР)'
+      fd.set('source', 'GEO-Реестр · бесплатная заявка');
+      fd.set('page', 'GEO-Реестр — заявка на исследование');
+      fd.set('message', 'Заявка на бесплатное исследование (GEO-Реестр)'
         + '\nОрганизация: ' + (row.org_name || '—')
         + '\nВид бизнеса: ' + typeName(row.business_type) + (row.business_custom ? ' — ' + row.business_custom : '')
         + '\nГород: ' + (row.city || '—')
