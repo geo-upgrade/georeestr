@@ -1,4 +1,4 @@
-/* ГЕО-РЕЕСТР — конфиг. Public (anon/publishable) ключ — это нормально для клиента Supabase.
+/* GEO-Реестр — конфиг. Public (anon/publishable) ключ — это нормально для клиента Supabase.
    Права защищены RLS-политиками на стороне базы (см. SQL.txt). */
 window.GEOREESTR_SB = {
   url: 'https://cpaevaypyplwcdjrfzpj.supabase.co',

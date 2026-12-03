@@ -1,98 +1,120 @@
-/* ГЕО-РЕЕСТР — стили v1. Семейный стиль GEO-Апгрейд: тёмная лаборатория, зелёный сигнал. */
+/* GEO-Реестр — стили v2. Лабораторный режим: тёмная база GEO-Апгрейд, кислотный зелёный сигнал. */
 :root{
   --bg0:#0D0618; --bg1:#16092A; --bg2:#1B0B31;
-  --fg:#F5F7FA;
-  --acc:#00FF9C; --acc-dim:rgba(0,255,156,.65); --acc-glow:rgba(0,255,156,.13);
-  --muted:rgba(184,188,198,.72);
-  --line:rgba(184,188,198,.25);
-  --card:rgba(13,6,24,.88);
+  --fg:#CFE0D6;
+  --fg-strong:#EAF7F0;
+  --acc:#00FF9C; --acc-dim:rgba(0,255,156,.6); --acc-soft:rgba(0,255,156,.09);
+  --acc-glow:rgba(0,255,156,.15);
+  --muted:rgba(168,188,178,.78);
+  --line:rgba(0,255,156,.16);
+  --line-soft:rgba(168,188,178,.16);
+  --card:rgba(13,6,24,.9);
+  --radius-pill:999px;
+  --radius-card:16px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
   margin:0; min-height:100vh;
-  background:linear-gradient(135deg,#16092A 0%,#0D0618 48%,#1B0B31 100%);
+  background:
+    radial-gradient(900px 420px at 15% -6%,rgba(0,255,156,.07) 0%,transparent 60%),
+    radial-gradient(800px 400px at 92% 108%,rgba(0,255,156,.05) 0%,transparent 55%),
+    linear-gradient(135deg,#16092A 0%,#0D0618 48%,#1B0B31 100%);
   color:var(--fg);
   font-family:'Exo 2',system-ui,-apple-system,sans-serif;
   font-size:16px; line-height:1.6;
 }
-h1,h2,h3,.brand,.dfi{font-family:'Orbitron','Exo 2',sans-serif; line-height:1.15; letter-spacing:.02em}
+h1,h2,h3,.brand,.dfi{font-family:'Orbitron','Exo 2',sans-serif; line-height:1.15; letter-spacing:.02em; color:var(--fg-strong)}
 a{color:var(--acc)}
 .grid-bg{
-  background-image:linear-gradient(to right,rgba(184,188,198,.07) 1px,transparent 1px),
-                   linear-gradient(to bottom,rgba(184,188,198,.07) 1px,transparent 1px);
+  background-image:linear-gradient(to right,rgba(0,255,156,.045) 1px,transparent 1px),
+                   linear-gradient(to bottom,rgba(0,255,156,.045) 1px,transparent 1px);
   background-size:40px 40px;
 }
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(184,188,198,.35),transparent)}
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(0,255,156,.4),transparent)}
 
-/* шапка */
+/* шапка — приборная панель лаборатории */
 header.top{
   position:sticky;top:0;z-index:40;
-  background:rgba(13,6,24,.92);backdrop-filter:blur(8px);
+  background:rgba(13,6,24,.93);backdrop-filter:blur(8px);
   border-bottom:1px solid var(--line);
 }
+header.top::after{
+  content:'';display:block;height:2px;
+  background:linear-gradient(90deg,transparent,var(--acc),rgba(0,255,156,.35),transparent);
+  opacity:.55;
+}
 .top-in{display:flex;align-items:center;gap:22px;padding:14px 0}
-.brand{font-size:1.15rem;color:var(--fg);text-decoration:none;white-space:nowrap}
-.brand span{color:var(--acc);font-size:.62rem;letter-spacing:.22em;display:block;margin-top:2px}
+.brand{font-size:1.15rem;color:var(--fg-strong);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--acc);font-size:.62rem;letter-spacing:.22em;display:block;margin-top:2px;font-weight:500}
 nav.main{display:flex;gap:18px;margin-left:8px;flex-wrap:wrap}
 nav.main a{color:var(--muted);text-decoration:none;font-size:.95rem}
 nav.main a:hover{color:var(--acc)}
 .top-sp{flex:1}
 .btn{
-  display:inline-block;border:none;border-radius:8px;cursor:pointer;
-  background:var(--acc);color:#04140C;font-weight:600;font-size:.92rem;
-  padding:10px 18px;text-decoration:none;
+  display:inline-block;border:none;border-radius:var(--radius-pill);cursor:pointer;
+  background:var(--acc);color:#04140C;font-weight:700;font-size:.92rem;
+  padding:11px 22px;text-decoration:none;
   transition:all .3s cubic-bezier(.22,1,.36,1);
+  font-family:'Exo 2',system-ui,sans-serif;letter-spacing:.02em;
 }
-.btn:hover{transform:translateY(-2px);box-shadow:0 0 16px var(--acc-glow),0 6px 18px var(--acc-glow)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 18px var(--acc-glow),0 6px 22px var(--acc-glow)}
 .btn.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc-dim)}
+.btn.ghost:hover{background:var(--acc-soft)}
 
 /* герой */
-.hero{padding:72px 0 46px;text-align:center}
-.hero .kicker{color:var(--acc);letter-spacing:.28em;font-size:.72rem;font-weight:600;margin-bottom:14px}
-.hero h1{font-size:clamp(1.7rem,4.5vw,2.7rem);margin:0 0 16px}
+.hero{padding:76px 0 46px;text-align:center}
+.hero .kicker{color:var(--acc);letter-spacing:.3em;font-size:.72rem;font-weight:600;margin-bottom:14px}
+.hero h1{
+  font-size:clamp(1.7rem,4.5vw,2.7rem);margin:0 0 16px;
+  color:var(--acc);
+  text-shadow:0 0 22px rgba(0,255,156,.25);
+}
 .hero p{color:var(--muted);max-width:640px;margin:0 auto 22px}
 .free-badge{
-  display:inline-block;border:1px solid var(--acc-dim);color:var(--acc);
-  border-radius:999px;padding:6px 16px;font-size:.82rem;letter-spacing:.06em;
+  display:inline-block;background:var(--acc-soft);
+  border:1px solid var(--acc-dim);color:var(--acc);
+  border-radius:var(--radius-pill);padding:8px 20px;font-size:.84rem;letter-spacing:.05em;font-weight:600;
 }
 
-/* секции */
-section{padding:44px 0}
+/* секции — лабораторные заголовки с сигналом */
+section{padding:46px 0}
 .sec-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 18px}
 .sec-h h2{margin:0;font-size:1.35rem}
+.sec-h h2::before{content:'◆ ';color:var(--acc);font-size:.72em;vertical-align:.1em}
 .sec-h .sub{color:var(--muted);font-size:.9rem}
 
 /* сектора */
 .chips{display:flex;gap:10px;flex-wrap:wrap}
 .chip{
-  border:1px solid var(--line);background:var(--card);color:var(--fg);
-  border-radius:999px;padding:9px 16px;cursor:pointer;font-size:.9rem;font-family:inherit;
+  border:1px solid var(--line-soft);background:var(--card);color:var(--fg);
+  border-radius:var(--radius-pill);padding:10px 20px;cursor:pointer;font-size:.9rem;font-family:inherit;
   transition:all .3s cubic-bezier(.22,1,.36,1);
 }
 .chip:hover{border-color:var(--acc-dim);color:var(--acc)}
-.chip.on{border-color:var(--acc);color:var(--acc);box-shadow:0 0 12px var(--acc-glow)}
+.chip.on{border-color:var(--acc);color:var(--acc);background:var(--acc-soft);box-shadow:0 0 14px var(--acc-glow)}
 
 /* реестр */
 .filters{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 20px}
 .filters input,.filters select{
-  background:var(--card);border:1px solid var(--line);border-radius:8px;
-  color:var(--fg);padding:10px 14px;font-family:inherit;font-size:.95rem;
+  background:var(--card);border:1px solid var(--line-soft);border-radius:14px;
+  color:var(--fg);padding:11px 16px;font-family:inherit;font-size:.95rem;
 }
-.filters input:focus,.filters select:focus{outline:none;border-color:var(--acc-dim)}
+.filters input:focus,.filters select:focus{outline:none;border-color:var(--acc-dim);box-shadow:0 0 12px var(--acc-glow)}
 .filters input{flex:1;min-width:220px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
 .card{
-  background:var(--card);border:1px solid var(--line);border-radius:10px;
+  background:linear-gradient(180deg,rgba(27,11,49,.92),rgba(13,6,24,.94));
+  border:1px solid var(--line);border-radius:var(--radius-card);
   padding:18px;cursor:pointer;text-align:left;color:var(--fg);
   transition:all .3s cubic-bezier(.22,1,.36,1);
 }
-.card:hover{border-color:var(--acc-dim);box-shadow:0 10px 28px var(--acc-glow);transform:translateY(-2px)}
+.card:hover{border-color:var(--acc-dim);box-shadow:0 10px 30px var(--acc-glow);transform:translateY(-2px)}
 .card h3{margin:0 0 8px;font-size:1rem}
 .card .tag{
-  display:inline-block;color:var(--acc);border:1px solid var(--acc-dim);
-  border-radius:999px;font-size:.72rem;padding:2px 10px;margin-bottom:10px;letter-spacing:.05em;
+  display:inline-block;color:var(--acc);background:var(--acc-soft);border:1px solid var(--acc-dim);
+  border-radius:var(--radius-pill);font-size:.72rem;padding:3px 12px;margin-bottom:10px;letter-spacing:.05em;
 }
 .card .desc{color:var(--muted);font-size:.88rem;margin:0 0 12px}
 .dfi{color:var(--acc);font-size:.85rem;letter-spacing:.08em}
@@ -101,14 +123,14 @@ section{padding:44px 0}
 /* модалка */
 .modal{
   position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;
-  background:rgba(13,6,24,.8);backdrop-filter:blur(4px);padding:20px;
+  background:rgba(13,6,24,.82);backdrop-filter:blur(4px);padding:20px;
 }
 .modal.open{display:flex}
 .modal-box{
   background:linear-gradient(135deg,#1B0B31,#0D0618);
-  border:1px solid var(--acc-dim);border-radius:12px;
+  border:1px solid var(--acc-dim);border-radius:20px;
   max-width:560px;width:100%;padding:26px;position:relative;
-  box-shadow:0 0 32px var(--acc-glow);max-height:85vh;overflow:auto;
+  box-shadow:0 0 36px var(--acc-glow);max-height:85vh;overflow:auto;
 }
 .modal-box .close{
   position:absolute;top:12px;right:14px;background:none;border:none;
@@ -134,13 +156,13 @@ footer .wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-con
 #toast{
   position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:80;
   background:#150B26;border:1px solid var(--acc-dim);color:var(--fg);
-  border-radius:10px;padding:11px 20px;font-size:.9rem;display:none;
-  box-shadow:0 8px 26px rgba(0,0,0,.5);
+  border-radius:14px;padding:11px 20px;font-size:.9rem;display:none;
+  box-shadow:0 8px 26px rgba(0,0,0,.5),0 0 18px var(--acc-glow);
 }
 
 @media(max-width:640px){
   nav.main{display:none}
-  .hero{padding:48px 0 32px}
+  .hero{padding:50px 0 32px}
 }
 
 @media(prefers-reduced-motion:reduce){
