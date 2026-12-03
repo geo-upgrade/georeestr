@@ -13,6 +13,51 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://geo-upgrade.github.io/georeestr/#org",
+        "name": "GEO-Апгрейд",
+        "alternateName": "GEO Upgrade Lab",
+        "url": "https://geo-upgrade.ru/",
+        "email": "geo.upgrade@bk.ru",
+        "description": "Студия GEO/AI-видимости: исследования, аудиты и повышение видимости брендов в ответах нейросетей."
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://geo-upgrade.github.io/georeestr/#website",
+        "url": "https://geo-upgrade.github.io/georeestr/",
+        "name": "GEO-Реестр",
+        "alternateName": "AI Visibility Catalogue",
+        "description": "Редакторский каталог компаний, которые нейросети видят и рекомендуют.",
+        "inLanguage": "ru",
+        "publisher": { "@id": "https://geo-upgrade.github.io/georeestr/#org" }
+      },
+      {
+        "@type": "Dataset",
+        "@id": "https://geo-upgrade.github.io/georeestr/#catalogue",
+        "name": "GEO-Реестр — каталог AI-видимых компаний",
+        "description": "Редакторский каталог брендов и компаний по секторам: недвижимость, медицина и клиники, e-commerce, образование, авто, рестораны и HoReCa. Каждая запись основана на независимом исследовании лаборатории GEO-Апгрейд: проверка видимости компании в ответах нейросетей (ChatGPT, Perplexity, GigaChat, Алиса/YandexGPT) и оценка DFI — 10-балльной шкалы цифрового следа бренда. Включение в каталог бесплатное.",
+        "creator": { "@id": "https://geo-upgrade.github.io/georeestr/#org" },
+        "url": "https://geo-upgrade.github.io/georeestr/",
+        "inLanguage": "ru",
+        "keywords": ["AI-видимость", "GEO", "каталог компаний", "нейросети", "DFI", "видимость в ИИ"],
+        "variableMeasured": [
+          {
+            "@type": "PropertyValue",
+            "name": "DFI",
+            "description": "Оценка цифрового следа бренда в ответах нейросетей по 10-балльной шкале лаборатории GEO-Апгрейд.",
+            "minValue": 0,
+            "maxValue": 10
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body class="grid-bg">
 
@@ -43,7 +88,14 @@
   <section id="sectors-sec">
     <div class="wrap">
       <div class="sec-h"><h2>Сектора</h2><span class="sub">области, исследованные лабораторией</span></div>
-      <div class="chips" id="sectors"></div>
+      <div class="chips" id="sectors">
+        <span class="chip">Недвижимость</span>
+        <span class="chip">Медицина и клиники</span>
+        <span class="chip">E-commerce</span>
+        <span class="chip">Образование</span>
+        <span class="chip">Авто</span>
+        <span class="chip">Рестораны и HoReCa</span>
+      </div>
     </div>
   </section>
 
@@ -60,7 +112,11 @@
           <option value="name">По названию</option>
         </select>
       </div>
-      <div class="grid" id="grid"></div>
+      <div class="grid" id="grid">
+        <noscript>
+          <div class="empty">Каталог компаний загружается скриптом. Включите JavaScript — или напишите в лабораторию geo.upgrade@bk.ru, чтобы получить текущий список включённых компаний.</div>
+        </noscript>
+      </div>
     </div>
   </section>
 
@@ -84,6 +140,18 @@
           <h3>Бесплатное включение</h3>
           <p class="desc">Включение компании в реестр — бесплатное по принципу проекта. Монетизация позже, отдельными сервисами — она не влияет на состав каталога.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reestr-static">
+    <div class="wrap">
+      <div class="sec-h"><h2>О реестре</h2><span class="sub">краткая справка — доступна без JavaScript</span></div>
+      <div class="card static-card">
+        <h3>GEO-Реестр — каталог AI-видимых компаний от лаборатории GEO-Апгрейд</h3>
+        <p class="desc">GEO-Реестр — редакторский каталог компаний, которые нейросети (ChatGPT, Perplexity, GigaChat, Алиса/YandexGPT) находят и рекомендуют. Реестр ведёт лаборатория GEO-Апгрейд — студия GEO/AI-видимости из Новосибирска. Каждая запись основана на независимом исследовании: лаборатория проверяет, как бренд показывается в ответах нейросетей, и присваивает оценку DFI — 10-балльную шкалу цифрового следа бренда. Включение в каталог бесплатное, без самозаявок и платных мест.</p>
+        <p class="desc">Сектора реестра: Недвижимость · Медицина и клиники · E-commerce · Образование · Авто · Рестораны и HoReCa. Сектора пополняются по мере выхода исследований; актуальные топ-списки и компании с оценками DFI — в живом каталоге выше.</p>
+        <p class="desc">Связь с лабораторией: geo.upgrade@bk.ru · основная площадка: <a href="https://geo-upgrade.ru">geo-upgrade.ru</a>.</p>
       </div>
     </div>
   </section>
