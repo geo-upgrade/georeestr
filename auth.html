@@ -300,6 +300,7 @@
     msg('rq-msg');
     var row = {
       user_id: uid,
+      email: uemail || null,
       org_name: document.getElementById('rq-org').value.trim() || null,
       business_type: document.getElementById('rq-type').value,
       business_custom: document.getElementById('rq-custom').value.trim() || null,
