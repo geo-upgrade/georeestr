@@ -1,6 +1,7 @@
-/* GEO-Реестр — app.js v1.
+/* GEO-Реестр — app.js v2.
    Данные: сначала пробуем таблицу catalog_companies из Supabase (если таблица создана
-   по SQL.txt), при ошибке/пустой базе — фолбэк на демо из data.js. */
+   по SQL.txt), при ошибке/пустой базе — фолбэк на реальный набор из data.js
+   (Топ-160 Томска, выпуск №1, замер 06.10.2026). */
 (function(){
   'use strict';
   var cfg = window.GEOREESTR_SB;
@@ -29,7 +30,7 @@
       var r = await sb.from('catalog_companies').select('*').eq('published', true).order('dfi', { ascending:false });
       if (!r.error && r.data && r.data.length){
         companies = r.data.map(function(c){
-          return { id:c.id, name:c.name, sector:c.sector, website:c.website||'', dfi:(c.dfi==null?null:c.dfi), description:c.description||'', researched:(c.created_at||'').slice(0,10) };
+          return { id:c.id, name:c.name, sector:c.sector, website:c.website||'', dfi:(c.dfi==null?null:c.dfi), score:(c.score==null?null:c.score), mentions:(c.mentions==null?null:c.mentions), first_places:(c.first_places==null?null:c.first_places), description:c.description||'', researched:(c.created_at||'').slice(0,10) };
         });
         fromDb = true;
       }
@@ -66,6 +67,23 @@
     });
   }
 
+  /* ---------- метрики карточки: AI Visibility Score (Топ-160) или DFI ---------- */
+  function metricCard(c){
+    if (c.score != null) return 'AI Visibility Score ' + c.score + (c.mentions!=null ? ' · ' + c.mentions + ' уп.' + (c.first_places!=null ? ' + ' + c.first_places + '×№1' : '') : '');
+    if (c.dfi != null) return 'DFI ' + c.dfi + ' / 10';
+    return '';
+  }
+  function metricModal(c){
+    if (c.score != null){
+      var parts = [];
+      if (c.mentions != null && c.first_places != null) parts.push(c.mentions + ' уп. + ' + c.first_places + '×№1');
+      parts.push('итого ' + c.score + ' баллов');
+      return 'AI Visibility Score (замер лаборатории): ' + parts.join(' · ');
+    }
+    if (c.dfi != null) return 'DFI (оценка лаборатории): ' + c.dfi + ' / 10';
+    return '';
+  }
+
   /* ---------- сетка ---------- */
   var state = { q:'', sector:'', sort:'dfi' };
   function renderGrid(){
@@ -75,10 +93,17 @@
       if (q && (c.name+' '+c.description).toLowerCase().indexOf(q) < 0) return false;
       return true;
     });
-    list.sort(function(a,b){
-      if (state.sort==='dfi'){ return (b.dfi||-1) - (a.dfi||-1); }
+    var byScore = (a,b) => {
+      var sa = (a.score!=null) ? a.score : (a.dfi==null ? -1 : a.dfi);
+      var sb2 = (b.score!=null) ? b.score : (b.dfi==null ? -1 : b.dfi);
+      if (sa !== sb2) return sb2 - sa;
+      var fa = a.first_places || 0, fb = b.first_places || 0;
+      if (fa !== fb) return fb - fa;
+      var ma = a.mentions || 0, mb = b.mentions || 0;
+      if (ma !== mb) return mb - ma;
       return String(a.name).localeCompare(String(b.name), 'ru');
-    });
+    };
+    list.sort(function(a,b){ return (state.sort==='dfi') ? byScore(a,b) : String(a.name).localeCompare(String(b.name), 'ru'); });
     var grid = document.getElementById('grid');
     grid.innerHTML = '';
     if (!list.length){
@@ -92,7 +117,7 @@
       el.querySelector('.tag').textContent = sectorName(c.sector);
       el.querySelector('h3').textContent = c.name;
       el.querySelector('.desc').textContent = (c.description||'').slice(0,110) + ((c.description||'').length>110?'…':'');
-      el.querySelector('.dfi').textContent = (c.dfi==null) ? '' : 'DFI ' + c.dfi + ' / 10';
+      el.querySelector('.dfi').textContent = metricCard(c);
       el.onclick = function(){ openModal(c); };
       grid.appendChild(el);
     });
@@ -103,9 +128,12 @@
   function openModal(c){
     cur = c;
     document.getElementById('m-name').textContent = c.name;
-    document.getElementById('m-meta').textContent = sectorName(c.sector) + (c.researched ? ' · исследование: ' + c.researched : '');
+    var metaParts = [sectorName(c.sector)];
+    if (c.researched) metaParts.push('замер: ' + c.researched);
+    if (c.direction && c.direction !== 'широкий профиль') metaParts.push('направление: ' + c.direction);
+    document.getElementById('m-meta').textContent = metaParts.join(' · ');
     document.getElementById('m-desc').textContent = c.description || 'Описание появится после публикации исследования.';
-    document.getElementById('m-dfi').textContent = (c.dfi==null) ? '' : 'DFI (оценка лаборатории): ' + c.dfi + ' / 10';
+    document.getElementById('m-dfi').textContent = metricModal(c);
     var w = document.getElementById('m-web');
     if (c.website){ w.href = c.website; w.textContent = c.website; w.style.display='inline-block'; }
     else { w.style.display='none'; }
