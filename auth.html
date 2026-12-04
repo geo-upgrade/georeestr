@@ -354,6 +354,7 @@
     var r = await sb.from('georeestr_requests').insert(row);
     if (r.error){ msg('rq-msg', 'Не отправилось: ' + r.error.message, 'err'); return; }
     msg('rq-msg', 'Заявка отправлена ✓ Лаборатория получит её и свяжется.', 'ok');
+    if (window.ym) { ym(114836738, 'reachGoal', 'georeestr_request'); }
     try{
       var fd = new FormData();
       fd.set('name', row.org_name || 'GEO-Реестр');
