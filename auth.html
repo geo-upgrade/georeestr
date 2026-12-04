@@ -122,6 +122,7 @@
     <div class="tabs">
       <button class="tab" type="button" data-pane="pane-profile">Анкета организации</button>
       <button class="tab" type="button" data-pane="pane-request">Бесплатное исследование</button>
+      <button class="tab" type="button" data-pane="pane-myc">Мои компании</button>
       <button class="tab" type="button" data-pane="pane-fav">Избранное</button>
     </div>
 
@@ -168,6 +169,12 @@
       <div class="divider" style="margin:18px 0"></div>
       <div class="sec-h" style="margin-bottom:8px"><h2 style="font-size:1rem">Мои заявки</h2></div>
       <div id="rq-list"></div>
+    </div>
+
+    <div class="pane" id="pane-myc">
+      <h2>Мои компании</h2>
+      <p class="hint">Заявки на подтверждение владения карточками и их статус. Подтверждённую карточку можно редактировать прямо со страницы компании.</p>
+      <div id="myc-list"><div class="empty">Загрузка…</div></div>
     </div>
 
     <div class="pane" id="pane-fav">
@@ -220,11 +227,11 @@
   }
   function tab(name){
     document.querySelectorAll('.tab').forEach(function(t){ t.classList.toggle('on', t.dataset.pane === name); });
-    ['pane-profile','pane-request','pane-fav'].forEach(function(id){
+    ['pane-profile','pane-request','pane-myc','pane-fav'].forEach(function(id){
       document.getElementById(id).classList.toggle('on', id === name);
     });
   }
-  document.querySelectorAll('.tab').forEach(function(t){ t.onclick = function(){ tab(t.dataset.pane); }; });
+  document.querySelectorAll('.tab').forEach(function(t){ t.onclick = function(){ tab(t.dataset.pane); if (t.dataset.pane === 'pane-myc') loadMyCompanies(); }; });
 
   document.querySelectorAll('#auth-forms .switch').forEach(function(b){
     b.onclick = function(){ setForm(b.dataset.to); };
@@ -337,6 +344,33 @@
     return slug || '—';
   }
 
+  /* --- мои компании: заявки на владение --- */
+  function escq(s){ var d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; }
+  async function loadMyCompanies(){
+    var box = document.getElementById('myc-list');
+    box.innerHTML = '';
+    var r = await sb.from('georeestr_claims').select('*').eq('user_id', uid).order('created_at', { ascending:false });
+    if (r.error){ box.innerHTML = '<div class="empty">Не удалось загрузить заявки: ' + r.error.message + '</div>'; return; }
+    if (!r.data.length){
+      box.innerHTML = '<div class="empty">Заявок на подтверждение пока нет. Откройте карточку своей компании в реестре и отправьте заявку.</div>';
+      return;
+    }
+    r.data.forEach(function(q){
+      var c = null;
+      var cs = window.GEOREESTR_DEMO.companies;
+      for (var i=0;i<cs.length;i++){ if (cs[i].id === q.company_id) c = cs[i]; }
+      var st = q.status === 'approved' ? 'подтверждено' : (q.status === 'rejected' ? 'отклонено' : 'на модерации');
+      var html = '<span class="st">' + st + '</span> <span class="dt">' + (q.created_at||'').slice(0,10) + '</span><div>' + escq(q.company_name || q.company_id) + '</div>';
+      if (q.status === 'approved' && c){
+        html += '<div style="margin-top:8px"><a class="btn" href="company.html?id=' + c.id + '">Открыть карточку</a> <a class="btn ghost" href="company.html?id=' + c.id + '">Редактировать карточку</a></div>';
+      }
+      var el = document.createElement('div');
+      el.className = 'req-item';
+      el.innerHTML = html;
+      box.appendChild(el);
+    });
+  }
+
   document.getElementById('rq-form').onsubmit = async function(e){
     e.preventDefault();
     msg('rq-msg');
@@ -423,6 +457,7 @@
     });
     loadProfile();
     loadRequests();
+    loadMyCompanies();
     renderFavs();
   }
 

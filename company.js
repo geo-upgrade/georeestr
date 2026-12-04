@@ -183,6 +183,7 @@ function renderOwner(user){
     html += '<p class="desc" style="margin:8px 0 14px">Заполните заявку — лаборатория проверит, что вы связаны с компанией (сайт, почта, публичные данные), и подтвердит карточку. Бесплатно.</p>';
     html += '<form id="c-claim-form"><div class="ofield"><label>Ваше имя и роль</label><input id="cl-name" maxlength="120" placeholder="Иван Петров, владелец"></div>';
     html += '<div class="ofield2"><div class="ofield"><label>Телефон</label><input id="cl-phone" maxlength="40" placeholder="+7 ..."></div><div class="ofield"><label>Сайт компании</label><input id="cl-web" maxlength="160" placeholder="https://"></div></div>';
+    html += '<div class="ofield"><label>Email <span style="color:#FF7A7A">*</span></label><input id="cl-email" type="email" maxlength="160" placeholder="you@company.ru"></div>';
     html += '<div class="ofield"><label>Кто вы для компании</label><select id="cl-role"><option value="owner">Владелец / руководитель</option><option value="employee">Сотрудник</option><option value="agency">Агентство</option></select></div>';
     html += '<div class="ofield"><label>Пояснение</label><textarea id="cl-msg" rows="3" maxlength="600" placeholder="Например: сайт компании, почта на домене компании, страницы в справочниках"></textarea></div>';
     html += '<div class="obtns"><button class="btn" type="submit">Отправить заявку на подтверждение</button></div><p class="desc" style="margin:10px 0 0">Письмо-уведомление придёт и в лабораторию. Ваши контакты видны только модератору.</p></form></div>';
@@ -194,15 +195,19 @@ function renderOwner(user){
 function bindOwner(user){
   var ef = document.getElementById('c-claim-form');
   if (ef){
+    var emailInput = document.getElementById('cl-email');
+    if (emailInput && !emailInput.value){ emailInput.value = emailOfUser(user) || ''; }
     ef.onsubmit = async function(ev){
       ev.preventDefault();
+      var emailVal = document.getElementById('cl-email').value.trim();
+      if (!emailVal || emailVal.indexOf('@') === -1){ toast('Укажите email — обязательное поле для подтверждения'); return; }
       var name = document.getElementById('cl-name').value.trim();
       if (!name){ toast('Укажите имя и роль'); return; }
       var row = {
         company_id: CID,
         company_name: (findCompany(CID) || {}).name || null,
         user_id: user.id,
-        email: emailOfUser(user) || null,
+        email: emailVal,
         contact_name: name,
         phone: document.getElementById('cl-phone').value.trim() || null,
         website: document.getElementById('cl-web').value.trim() || null,
